@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="10" y="3" width="44" height="58" rx="6" fill="#b03a2e"/>
+  <rect x="14" y="7" width="36" height="50" rx="3.5" fill="none" stroke="#f7ecdf" stroke-width="2.2" opacity=".8"/>
+  <text x="32" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#f7ecdf">А</text>
+  <text x="32" y="51" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#f7ecdf">Г</text>
+</svg>
