@@ -79,7 +79,7 @@ h1 { grid-area: name; font-size: 34px; line-height: 1.08; letter-spacing: -.025e
 .sub { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
 
 /* 01 experience: a strip where each segment's length is its duration in months (--m), then the roles */
-.tl { --now: 11.3; --k: 11px; display: grid; grid-template-columns: 44px minmax(0, 1fr); margin: 2px 0 8px; }
+.tl { --now: 2.3; --k: 11px; display: grid; grid-template-columns: 44px minmax(0, 1fr); margin: 2px 0 8px; }
 .tl-row, .tl-axis { display: flex; flex-direction: column-reverse; }  /* phone: vertical, newest on top */
 .tl-axis { grid-column: 1; grid-row: 1; }
 .tl-row { grid-column: 2; grid-row: 1; }
@@ -98,7 +98,9 @@ h1 { grid-area: name; font-size: 34px; line-height: 1.08; letter-spacing: -.025e
 }
 .tl-t { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
 .tl-s { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); }
-.tl-t, .tl-s { overflow-wrap: anywhere; }
+/* the current role is short at first: on a phone its name and "зараз" share one line */
+.is-now .tl-t, .is-now .tl-s { display: inline; }
+.is-now .tl-s::before { content: " · "; }
 
 .job { padding: 22px 0 0; margin-top: 22px; border-top: 1px solid var(--line); }
 .when { margin: 0; font-size: 14px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
@@ -162,7 +164,10 @@ h1 { grid-area: name; font-size: 34px; line-height: 1.08; letter-spacing: -.025e
   .tl-seg { padding: 0; }
   .tl-t, .tl-s { padding-right: 10px; }
   .tl-bar { position: relative; display: block; left: auto; top: auto; bottom: auto; width: auto; height: 12px; margin: 0 3px 12px 0; }
+  .is-now { container: now / inline-size; }
   .is-now .tl-bar { margin-right: 0; }
+  .is-now .tl-t, .is-now .tl-s { display: block; }
+  .is-now .tl-s::before { content: none; }
   .is-now .tl-bar::after { left: auto; right: 1px; }
 
   .certs li { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 20px; padding: 12px 20px; }
@@ -172,6 +177,14 @@ h1 { grid-area: name; font-size: 34px; line-height: 1.08; letter-spacing: -.025e
   .skills { gap: 12px; }
   .skills > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 16px; align-items: baseline; }
   .skills h3 { margin: 0; }
+}
+
+/* while the current role's segment is too narrow for its name, the name and "зараз" stand on one line
+   above the end of the bar, so they never run into the previous role's label */
+@container now (max-width: 100px) {
+  .tl-lab { position: absolute; right: 0; bottom: calc(100% + 4px); white-space: nowrap; text-align: right; }
+  .tl-lab .tl-t, .tl-lab .tl-s { display: inline; padding: 0; }
+  .tl-lab .tl-s::before { content: " · "; }
 }
 
 /* ---------- from 960px: hero side by side, section titles in a left column ---------- */

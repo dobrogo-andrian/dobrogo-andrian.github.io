@@ -57,30 +57,46 @@
 <section class="sec" aria-labelledby="exp">
   <div><p class="num">01</p><h2 id="exp">Досвід</h2></div>
   <div>
-    <!-- Strip: each segment is as long as the role lasted, in months (--m); the current role runs to
-         today (--now, set by the script at the end of the page). Phone: vertical, newest on top. -->
-    <div class="tl" role="img" aria-label="Досвід на шкалі часу: курс в EPAM Laboratory з квітня по липень 2024; в EPAM з вересня 2024: Junior Software Engineer до квітня 2025, Software Engineer до січня 2026, Software Engineer з січня 2026 досі.">
+    <!-- Strip: each segment is as long as the role lasted, in months (--m); the current role runs from
+         October 2026 to today (--now, set by the script at the end of the page). Phone: vertical, newest on top. -->
+    <div class="tl" role="img" aria-label="Досвід на шкалі часу: курс в EPAM Laboratory з квітня по липень 2024; в EPAM з вересня 2024: Junior Software Engineer до квітня 2025, Software Engineer до січня 2026, Data Integration Engineer до жовтня 2026, AI Engineer з жовтня 2026 досі.">
       <div class="tl-axis" aria-hidden="true">
-        <span style="--m:9">2024</span><span style="--m:12">2025</span><span style="--m:var(--now)">2026</span>
+        <span style="--m:9">2024</span><span style="--m:12">2025</span><span style="--m:calc(9 + var(--now))">2026</span>
       </div>
       <div class="tl-row" aria-hidden="true">
         <div class="tl-seg is-study" style="--m:4"><span class="tl-bar"></span><span class="tl-t">Студент</span><span class="tl-s">EPAM Laboratory</span></div>
         <div class="tl-seg" style="--m:1"></div>
         <div class="tl-seg" style="--m:7"><span class="tl-bar"></span><span class="tl-t">Junior Software Engineer</span><span class="tl-s">легасі-обробка даних</span></div>
         <div class="tl-seg" style="--m:9"><span class="tl-bar"></span><span class="tl-t">Software Engineer</span><span class="tl-s">дата-лейк, ETL, AI-агент</span></div>
-        <div class="tl-seg is-now" style="--m:var(--now)"><span class="tl-bar"></span><span class="tl-t">Software Engineer</span><span class="tl-s">митна звітність · зараз</span></div>
+        <div class="tl-seg" style="--m:9"><span class="tl-bar"></span><span class="tl-t">Data Integration Engineer</span><span class="tl-s">митна звітність</span></div>
+        <div class="tl-seg is-now" style="--m:var(--now)"><span class="tl-bar"></span><span class="tl-lab"><span class="tl-t">AI Engineer</span><span class="tl-s">зараз</span></span></div>
       </div>
     </div>
 
     <article class="job">
-      <p class="when">січень 2026 — зараз</p>
+      <p class="when">жовтень 2026 — зараз</p>
       <div>
-        <h3>Software Engineer <span>· EPAM Systems</span></h3>
-        <p>Наскрізна автоматизація митної звітності для трьох країн: сам збираю вимоги, планую і домовляюсь із бізнесом.</p>
+        <h3>AI Engineer <span>· EPAM Systems</span></h3>
+        <p>AI-рішення, яке пояснює бізнесу результати ML-моделі: що вони означають, чим відрізняються від попередніх і що на них найбільше вплинуло. Будує графіки; є інтерфейс і чат, де можна спитати про кожну країну.</p>
+        <ul>
+          <li>Довів рішення до робочого стану: замінив моделі на кращі, виправив багато багів.</li>
+          <li>Мігрував рішення з Redshift на Databricks.</li>
+          <li>Підтримую й розвиваю: додаю нові країни й джерела даних.</li>
+          <li>Розробляю й проєктую AI-рішення, які пояснюють бізнесу показники.</li>
+        </ul>
+        <p class="stack">LLM · Databricks · Redshift</p>
+      </div>
+    </article>
+    <article class="job">
+      <p class="when">січень — жовтень 2026</p>
+      <div>
+        <h3>Data Integration Engineer <span>· EPAM Systems</span></h3>
+        <p>Наскрізна автоматизація митної звітності для трьох країн: сам збирав вимоги, планував і домовлявся з бізнесом.</p>
         <ul>
           <li>Довів до продакшну успадкований пайплайн на AWS Glue, Redshift і S3.</li>
           <li>Побудував другий процес: Excel і корпоративні дані → перевірка → звіт поштою.</li>
-          <li>Витягую дані з PDF різної верстки, скани розбираю з AI.</li>
+          <li>Знаходив і виправляв прогалини й помилки в даних, через які звіти виходили неточними.</li>
+          <li>Витягував дані з PDF різної верстки, скани розбирав з AI.</li>
           <li>Переніс три рішення з Glue-джобів на мікросервіси Docker + FastAPI з фронтендом на Node.js.</li>
         </ul>
         <p class="stack">Python · Pandas · SQL · FastAPI · Node.js · Docker · AWS&nbsp;Glue · S3 · Redshift · CloudFormation · Claude&nbsp;Code</p>
@@ -171,7 +187,7 @@
   <div class="skills">
     <div><h3>Мови</h3><ul class="tags"><li>Python</li><li>SQL</li><li>Bash</li><li>JavaScript</li></ul></div>
     <div><h3>AWS</h3><ul class="tags"><li>Glue</li><li>S3</li><li>Redshift</li><li>Athena</li><li>CloudFormation</li><li>CloudWatch</li><li>Boto3</li></ul></div>
-    <div><h3>Дані</h3><ul class="tags"><li>ETL/ELT</li><li>якість даних</li><li>Pandas</li><li>dbt</li></ul></div>
+    <div><h3>Дані</h3><ul class="tags"><li>ETL/ELT</li><li>якість даних</li><li>Pandas</li><li>dbt</li><li>Databricks</li></ul></div>
     <div><h3>Бекенд</h3><ul class="tags"><li>FastAPI</li><li>Docker</li><li>Node.js</li><li>Git</li><li>CI/CD</li></ul></div>
     <div><h3>Бази даних</h3><ul class="tags"><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>MongoDB</li></ul></div>
     <div><h3>AI</h3><ul class="tags"><li>Claude Code</li><li>n8n-агенти</li><li>промпт-інжиніринг</li></ul></div>
@@ -208,19 +224,21 @@
 <footer class="foot wrap">Андріан Гиряк · 2026</footer>
 
 <script>
-// The current role runs to today: months since January 2026 set the length of its segment, and the
+// The current role runs to today: months since October 2026 set the length of its segment, and the
 // year cells of the axis are rebuilt so that a new year gets its own cell.
 (() => {
   const tl = document.querySelector('.tl');
   if (!tl) return;
   const d = new Date(), y = d.getFullYear(), part = d.getMonth() + d.getDate() / 31;
-  tl.style.setProperty('--now', Math.max((y - 2026) * 12 + part, 1).toFixed(2));
+  tl.style.setProperty('--now', Math.max((y - 2026) * 12 + part - 9, 0.5).toFixed(2));
   const axis = tl.querySelector('.tl-axis');
   axis.replaceChildren();
   for (let year = 2024; year <= Math.max(y, 2026); year++) {
     const cell = document.createElement('span');
-    cell.textContent = year;
-    cell.style.setProperty('--m', year === 2024 ? 9 : year < y ? 12 : Math.max(part, year === 2026 ? 1 : 0.01));
+    // a new year's first weeks: no label and no tick, which would run into "AI Engineer · зараз"
+    if (year > 2026 && year === y && part < 2.5) cell.style.borderColor = 'transparent';
+    else cell.textContent = year;
+    cell.style.setProperty('--m', year === 2024 ? 9 : year < y ? 12 : year === 2026 ? 'calc(9 + var(--now))' : Math.max(part, 0.01));
     axis.append(cell);
   }
 })();
