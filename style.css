@@ -1,4 +1,5 @@
-/* Fonts: Cormorant Garamond and Lora, SIL Open Font License (fonts/OFL.txt) */
+/* Work page (/work/), temporary: the styles of the old one-page site, kept until the page's
+   redesign (PLAN, session 2). Fonts: Cormorant Garamond and Lora, SIL Open Font License (fonts/OFL.txt) */
 @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500 600; font-display: swap;
   src: url(fonts/cormorant-garamond-normal-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500 600; font-display: swap;
@@ -27,6 +28,11 @@
   --serif-display: 'Cormorant Garamond', 'Times New Roman', serif;
   --serif: 'Lora', Georgia, serif;
   --wrap: 960px;
+
+  --shell-bg: var(--paper);
+  --shell-ink: var(--ink);
+  --shell-muted: #6f6557;
+  --shell-accent: var(--cinnabar);
 }
 
 * { box-sizing: border-box; }
@@ -87,67 +93,17 @@ h1 { margin: 0; font-size: 58px; letter-spacing: .005em; }
 .contacts a:hover { border-color: var(--cinnabar); color: var(--cinnabar-2); }
 .contacts svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- tabs ---------- */
-.tabs {
-  position: sticky; top: 0; z-index: 5;
-  display: flex; justify-content: center; gap: 40px;
-  padding: 8px 24px 0; margin-top: 8px;
-  background: rgba(244, 238, 226, .94); backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--line);
-}
-.tabs a {
-  position: relative; padding: 8px 2px 12px;
-  font: 600 25px/1 var(--serif-display); color: var(--ink-3); text-decoration: none;
-}
-.tabs a:hover { color: var(--ink); }
-.tabs a[aria-current="page"] { color: var(--ink); }
-.tabs a[aria-current="page"]::after {
-  content: ""; position: absolute; left: -6px; right: -6px; bottom: -2px; height: 4px;
-  background: var(--cinnabar); border-radius: 3px 1px 4px 1px; transform: skewX(-18deg);
-}
-
 /* ---------- panels ---------- */
 main { max-width: var(--wrap); margin: 0 auto; padding: 8px 24px 40px; }
-.js .panel:not(.active) { display: none; }
 .panel { padding-top: 12px; }
-.panel > h2, .me-text > h2 {
+.panel > h2 {
   display: flex; align-items: center; gap: 16px;
   margin: 44px 0 18px; font-size: 32px;
 }
 .panel > h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
-.me-text > h2 { margin-top: 30px; }
-
-/* about */
-.me-grid { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 56px; align-items: start; }
-.me-text p { margin: 0 0 14px; font-size: 18px; }
-.happy { margin-top: 26px !important; padding: 14px 18px; border-left: 3px solid var(--cinnabar); background: rgba(236, 228, 212, .6); font-style: italic; }
-.happy span { display: block; margin-bottom: 2px; font: 600 13px/1.4 var(--serif); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-
-/* hanging scroll */
-.scroll { position: relative; margin: 26px 0 0; padding-top: 30px; }
-.scroll::before { /* cord */
-  content: ""; position: absolute; top: 0; left: 50%; width: 92px; height: 34px; transform: translateX(-50%);
-  border: 1.5px solid #6b5a46; border-bottom: none; border-radius: 46px 46px 0 0 / 34px 34px 0 0;
-}
-.scroll .rod {
-  position: relative; height: 12px; margin: 0 -8px; border-radius: 6px;
-  background: linear-gradient(#6a4a33, var(--wood) 55%, #2c1c12);
-}
-.scroll .rod-bottom { height: 16px; margin: 0 -16px; border-radius: 8px; box-shadow: 0 6px 12px rgba(40, 28, 16, .25); }
-.scroll .mount {
-  padding: 26px 18px 46px;
-  background:
-    linear-gradient(var(--brocade), var(--brocade)) top 14px left 0 / 100% 2px no-repeat,
-    linear-gradient(var(--brocade), var(--brocade)) bottom 30px left 0 / 100% 2px no-repeat,
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 7px),
-    var(--silk);
-  box-shadow: 0 10px 24px rgba(40, 28, 16, .22);
-}
-.scroll img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; outline: 1px solid rgba(180, 154, 98, .55); outline-offset: 3px; }
 
 /* cards & tags */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-.cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card {
   padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 4px;
   background: rgba(255, 252, 245, .45);
@@ -191,6 +147,9 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 8px 24px 40px; }
 .edu p { margin: 0 0 4px; }
 .edu strong { color: var(--ink); }
 
+.next { margin: 44px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 18px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; }
+
 /* footer */
 .foot {
   display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -216,13 +175,8 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 8px 24px 40px; }
   .role .sep { display: none; }
   .contacts { display: grid; grid-template-columns: repeat(2, 134px); justify-content: center; }
   .contacts a { justify-content: center; width: 100%; padding: 5px 11px 5px 9px; font-size: 14px; }
-  .tabs { gap: 30px; }
-  .tabs a { font-size: 23px; }
   main { padding: 0 18px 32px; }
-  .panel > h2, .me-text > h2 { font-size: 28px; margin-top: 34px; }
-  .me-grid { grid-template-columns: 1fr; gap: 0; }
-  .me-text p { font-size: 17px; }
-  .scroll { width: 220px; margin: 30px auto 0; }
+  .panel > h2 { font-size: 28px; margin-top: 34px; }
   .cards { grid-template-columns: 1fr; }
   .lead { font-size: 18px; }
   .timeline { padding-left: 20px; }

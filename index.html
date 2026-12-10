@@ -3,46 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (location.hash === '#work') location.replace('work/');</script>
 <title>Андріан Гиряк</title>
-<meta name="description" content="Андріан Гиряк — Software Engineer в EPAM: дані, AWS, AI-агенти. Про мене і про мою роботу.">
+<meta name="description" content="Андріан Гиряк. Мені 21, живу в Дрогобичі, працюю з даними, читаю Біблію й досі люблю Євангеліон. Напиши мені в Telegram.">
 <meta name="theme-color" content="#f4eee2">
 <link rel="canonical" href="https://dobrogo-andrian.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
+<meta property="og:type" content="profile">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://dobrogo-andrian.github.io/">
 <meta property="og:title" content="Андріан Гиряк">
-<meta property="og:description" content="Software Engineer в EPAM: дані, AWS, AI-агенти. Про мене і про мою роботу.">
-<meta property="og:image" content="https://dobrogo-andrian.github.io/img/og.jpg">
+<meta property="og:description" content="Мені 21. Живу в Дрогобичі, працюю з даними, читаю Біблію й досі люблю Євангеліон.">
+<meta property="og:image" content="https://dobrogo-andrian.github.io/img/og-about.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/cormorant-garamond-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lora-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js');</script>
-<script src="main.js" defer></script>
+<link rel="preload" href="fonts/lora-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="about.css">
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-sun" aria-hidden="true"></div>
-  <svg class="hero-ink" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+<header class="shell">
+  <a class="shell-id" href="./" aria-label="Андріан Гиряк"><img src="img/avatar-64.webp" alt="" width="32" height="32"><span>Андріан Гиряк</span></a>
+  <nav class="shell-nav" aria-label="Сторінки">
+    <a href="./" aria-current="page">Про мене</a>
+    <a href="work/">Робота</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="name">
+  <svg class="hero-ink" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
     <defs>
-      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#1d1a16" stop-opacity=".5"/>
-        <stop offset=".7" stop-color="#1d1a16" stop-opacity="0"/>
+      <linearGradient id="hero-ridge" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1d1a16"/>
+        <stop offset="1" stop-color="#1d1a16" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <path fill="url(#mist)" opacity=".28" d="M0 70 L70 46 L130 58 L210 12 L270 38 L330 26 L400 58 L470 34 L540 60 L610 44 L700 72 L780 30 L850 48 L930 8 L1000 40 L1070 26 L1140 52 L1200 40 V200 H0Z"/>
-    <path fill="url(#mist)" opacity=".42" d="M0 110 L60 90 L120 102 L190 66 L250 92 L320 80 L380 104 L450 74 L520 96 L560 86 L640 112 L720 82 L800 100 L860 74 L940 96 L1010 66 L1080 92 L1150 82 L1200 94 V200 H0Z"/>
-    <path fill="url(#mist)" opacity=".55" d="M0 150 L80 132 L150 142 L230 118 L300 140 L380 128 L450 146 L520 126 L600 144 L680 132 L760 148 L840 124 L920 142 L1000 130 L1080 146 L1150 134 L1200 142 V200 H0Z"/>
+    <path fill="url(#hero-ridge)" opacity=".1" d="M0 80 L70 52 L130 64 L210 14 L270 42 L330 30 L400 64 L470 38 L540 66 L610 48 L700 80 L780 32 L850 52 L930 6 L1000 44 L1070 28 L1140 58 L1200 44 V220 H0Z"/>
+    <path fill="url(#hero-ridge)" opacity=".16" d="M0 120 L60 98 L120 110 L190 72 L250 100 L320 86 L380 112 L450 80 L520 104 L560 92 L640 120 L720 88 L800 108 L860 80 L940 104 L1010 72 L1080 100 L1150 88 L1200 102 V220 H0Z"/>
   </svg>
+  <div class="hero-sun" aria-hidden="true"></div>
 
   <div class="hero-body">
     <div class="avatar">
       <img src="img/avatar.webp" width="640" height="640" alt="Андріан Гиряк">
-      <svg class="enso" viewBox="0 0 200 200" aria-hidden="true">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
         <path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
         <path d="M150 37 A88 88 0 1 0 185 92" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/>
       </svg>
@@ -50,186 +60,142 @@
 
     <div class="intro">
       <div class="name-row">
-        <h1>Андріан Гиряк</h1>
+        <h1 id="name">Андріан Гиряк</h1>
         <span class="seal" aria-hidden="true"><span>А</span><span>Г</span></span>
       </div>
-      <p class="role"><span>Software Engineer в EPAM</span><span class="sep"> · </span><span>дані, AWS, <span class="nw">AI-агенти</span></span></p>
+      <p class="lede">Мені 21. Живу в Дрогобичі, працюю з даними, читаю Біблію й досі люблю Євангеліон.</p>
       <!-- Icons: Feather (MIT) -->
       <ul class="contacts">
-        <li><a href="https://t.me/bober_bobro" rel="me noopener" target="_blank">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a></li>
-        <li><a href="https://www.linkedin.com/in/andrian-data-scientist/" rel="me noopener" target="_blank">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
-        <li><a href="https://github.com/dobrogo-andrian" rel="me noopener" target="_blank">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a></li>
-        <li><a href="https://www.instagram.com/andrian_hyriak/" rel="me noopener" target="_blank">
+        <li><a class="btn btn-main" href="https://t.me/bober_bobro" rel="me noopener" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Написати в Telegram</a></li>
+        <li><a class="btn" href="https://www.instagram.com/andrian_hyriak/" rel="me noopener" target="_blank">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>Instagram</a></li>
       </ul>
     </div>
   </div>
-</header>
+</section>
 
-<nav class="tabs" aria-label="Розділи">
-  <a href="#me" data-tab="me">Про мене</a>
-  <a href="#work" data-tab="work">Робота</a>
-</nav>
+<div class="wrap">
 
-<main>
+<section aria-labelledby="path-h">
+  <h2 id="path-h">Шлях</h2>
+  <div class="path">
+    <svg class="path-bg" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="path-ridge" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d1a16"/>
+          <stop offset="1" stop-color="#1d1a16" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="path-fog" x1="560" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fff"/>
+          <stop offset="1" stop-color="#000"/>
+        </linearGradient>
+        <mask id="path-mist" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="170">
+          <rect width="1000" height="170" fill="url(#path-fog)"/>
+        </mask>
+        <linearGradient id="path-fade" x1="625" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#6f6557"/>
+          <stop offset=".7" stop-color="#6f6557"/>
+          <stop offset="1" stop-color="#6f6557" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <!-- mountains are only a backdrop: peaks sit between the stops, not on them, and dissolve into the mist -->
+      <g mask="url(#path-mist)">
+        <path fill="url(#path-ridge)" opacity=".1" d="M0 112 L60 82 L110 96 L190 52 L250 84 L300 70 L330 80 L440 48 L500 80 L560 66 L620 82 L700 50 L760 78 L820 62 L940 46 L1000 64 V170 H0Z"/>
+        <path fill="url(#path-ridge)" opacity=".16" d="M0 146 L80 120 L150 132 L240 100 L320 126 L410 108 L500 130 L580 104 L680 128 L770 108 L860 126 L960 104 L1000 116 V170 H0Z"/>
+      </g>
+      <!-- the road: one ink brush stroke on a single level, then a dashed track into the mist -->
+      <path fill="#1d1a16" d="M116 133 C 150 129.5, 270 129.5, 380 131 S 560 130.5, 630 131.5 C 636 132.5, 636 135.5, 628 135.8 C 520 137, 300 137.2, 180 136.6 S 122 136.2, 116 133 Z"/>
+      <path fill="none" stroke="#1d1a16" stroke-opacity=".35" stroke-width="1" d="M150 139.5 C 270 140.5, 430 140, 590 138.6"/>
+      <path fill="none" stroke="url(#path-fade)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9" vector-effect="non-scaling-stroke" d="M644 133.5 L1000 133.5"/>
+    </svg>
+    <ol class="path-stops">
+      <li><span class="dot"></span><strong>Дрогобич</strong><span>до 2022</span><span>ліцей</span></li>
+      <li><span class="dot"></span><strong>Львів</strong><span>2022–2026</span><span>Політехніка й перша робота</span></li>
+      <li class="now"><span class="dot"></span><strong>Дрогобич</strong><span>з весни 2026</span><span>я тут</span></li>
+      <li class="later"><span class="dot"></span><strong>?</strong><span>далі</span><span>ще в тумані</span></li>
+    </ol>
+  </div>
+</section>
 
-<!-- Panel ids differ from the hashes (#me / #work) on purpose: no element to jump to,
-     so a link with a hash opens at the top of the page with the header in view. -->
-<section id="tab-me" class="panel" aria-label="Про мене">
-  <div class="me-grid">
-    <div class="me-text">
-      <h2>Хто я</h2>
-      <p>Мені 21, працюю з даними в EPAM. Ще в дитинстві я думав, що найкраща робота — розв'язувати логічні задачки і отримувати за це гроші. Тепер я займаюсь майже цим.</p>
-      <p>У вільний час вайбкоджу: роблю для себе системи й автоматизацію з <span class="nw">AI-агентами</span>.</p>
-      <p class="happy"><span>Що робить мене щасливим</span>кава, музика, вайбкодинг, сир, шкідлива їжа, дивитись сни.</p>
+<section class="who" aria-labelledby="who-h">
+  <h2 id="who-h">Хто я</h2>
+  <p>Ще в дитинстві я думав, що найкраща робота — розв'язувати логічні задачки й отримувати за це гроші. Тепер я займаюсь майже цим.</p>
+  <p>Чотири роки жив у Львові, вчився на системного аналітика в Політехніці. Тепер знову в Дрогобичі.</p>
+  <p>У вільний час вайбкоджу: будую для себе системи й автоматизацію з <span class="nw">AI-агентами</span>.</p>
+  <figure class="scroll">
+    <div class="rod"></div>
+    <div class="mount">
+      <img src="img/scroll.webp" width="900" height="1350" loading="lazy" alt="Андріан з порожньою рамою для картини в осінньому лісі">
     </div>
-
-    <figure class="scroll">
-      <div class="rod"></div>
-      <div class="mount">
-        <img src="img/scroll.webp" width="900" height="1350" loading="lazy" alt="Андріан з порожньою рамою для картини в осінньому лісі">
-      </div>
-      <div class="rod rod-bottom"></div>
-    </figure>
-  </div>
-
-  <h2>Що я люблю</h2>
-  <div class="cards cards-2">
-    <article class="card">
-      <h3>Аніме</h3>
-      <ul class="tags">
-        <li>Євангеліон</li><li>Re:Zero</li><li>Наруто</li><li>Бліч</li><li>Сад слів</li>
-        <li>Місто, в якому мене немає</li><li>Твоє ім'я</li><li>SAO — перші сезони</li>
-      </ul>
-    </article>
-    <article class="card">
-      <h3>Манга</h3>
-      <ul class="tags">
-        <li>Sun Ken Rock</li><li>Tokyo Ghoul</li><li>The Flowers of Evil</li><li>GTO</li><li>Solo Leveling</li>
-        <li>Goodnight Punpun</li><li>Gantz</li><li>Blame!</li><li>Скелелаз</li><li>Vagabond</li>
-      </ul>
-      <p class="note">Колись ще Tower of God і Ranker Who Lives a Second Time.</p>
-    </article>
-    <article class="card">
-      <h3>Ранобе</h3>
-      <ul class="tags">
-        <li>Martial World</li><li>Відродження відомого на всю Піднебесну злодія</li>
-      </ul>
-      <p class="note">Подобається, як у них реальність поєднується з грою.</p>
-    </article>
-    <article class="card">
-      <h3>Ще люблю</h3>
-      <ul class="tags">
-        <li>хайку</li><li>японська міфологія</li><li>поети</li><li>ігри</li><li>гейміфікація</li>
-      </ul>
-    </article>
-  </div>
+    <div class="rod rod-bottom"></div>
+  </figure>
 </section>
 
-<section id="tab-work" class="panel" aria-label="Робота">
-  <p class="lead">Software Engineer в EPAM, по суті data-інженер, близько двох років комерційного досвіду. Python, SQL, AWS. Сам веду рішення від збору вимог з бізнесом до розгортання й підтримки.</p>
-
-  <h2>Досвід</h2>
-  <ol class="timeline">
-    <li>
-      <p class="when">січень 2026 — зараз</p>
-      <h3>Software Engineer <span>· EPAM Systems</span></h3>
-      <p>Наскрізна автоматизація митної звітності для трьох країн: сам збираю вимоги, планую і домовляюсь із бізнесом.</p>
-      <ul>
-        <li>Довів до продакшну успадкований пайплайн на AWS Glue, Redshift і S3.</li>
-        <li>Побудував другий процес: Excel і корпоративні дані → перевірка → звіт поштою.</li>
-        <li>Витягую дані з PDF різної верстки, скани розбираю з AI.</li>
-        <li>Переніс три рішення з Glue-джобів на мікросервіси Docker + FastAPI з фронтендом на Node.js.</li>
-      </ul>
-      <p class="stack">Python · Pandas · SQL · FastAPI · Node.js · Docker · AWS Glue · S3 · Redshift · CloudFormation · Claude Code</p>
-    </li>
-    <li>
-      <p class="when">квітень 2025 — січень 2026</p>
-      <h3>Software Engineer <span>· EPAM Systems</span></h3>
-      <p>Дата-лейк на AWS, корпоративні ETL, аналітика ризиків.</p>
-      <ul>
-        <li>Стабілізував завантаження даних: додав крок звірки, який ловить конфліктні записи до завантаження.</li>
-        <li>Переробив ETL із 13 послідовних SQL-трансформацій і спроєктував нову аналітичну таблицю ризиків.</li>
-        <li>Зробив <span class="nw">AI-агента</span>, який перекладає запити звичайною мовою в SQL.</li>
-      </ul>
-      <p class="stack">SQL · AWS · Redshift · ETL · n8n · LLM-агенти · prompt evaluation</p>
-    </li>
-    <li>
-      <p class="when">листопад 2024 — квітень 2025</p>
-      <h3>Junior Software Engineer <span>· EPAM Systems</span></h3>
-      <p>Підтримка й розвиток легасі-обробки даних.</p>
-      <ul>
-        <li>ETL-пайплайни і дефекти в них, тести під поріг покриття.</li>
-        <li>Python і boto3, Athena, PostgreSQL, dbt, Bash.</li>
-        <li>Розпаралелив архівацію та інші операції вводу-виводу.</li>
-      </ul>
-      <p class="stack">Python · Bash · SQL · dbt · boto3 · Athena · PostgreSQL · PySpark · Git</p>
-    </li>
-    <li>
-      <p class="when">квітень — липень 2024</p>
-      <h3>Студент <span>· EPAM Laboratory</span></h3>
-      <p>Курс Data Analytics &amp; Data Quality Engineering, 150 годин: T-SQL, сховища даних, ETL/ELT, якість даних, Python.</p>
-    </li>
-  </ol>
-
-  <h2>Проєкти</h2>
-  <div class="cards">
-    <article class="card">
-      <h3><span class="nw">AI-агент</span> «питання → SQL»</h3>
-      <p>Ієрархічний агент на n8n: головний агент і чотири експертні субагенти пишуть SQL приблизно по дев'яти джерелах даних. Оцінка промптів, графіки й пояснення результатів замість окремого дашборду під кожне питання.</p>
-      <p class="stack">n8n · LLM-агенти · NL → SQL · Redshift</p>
-    </article>
-    <article class="card">
-      <h3>Comment Lab <span>· бакалаврська</span></h3>
-      <p>Система збору й аналізу багатомовних коментарів з Instagram. XLM-RoBERTa, донавчена через LoRA на 59 184 записах: точність 79,76%, macro F1 79,69%. 145 автотестів, JWT, CSRF-захист.</p>
-      <p class="stack">Python · Flask · Transformers · LoRA · SQL Server · Selenium</p>
-    </article>
-    <article class="card">
-      <h3>Гейміфікований таск-менеджер <span>· тімлід</span></h3>
-      <p>Прокачка персонажа, клани, нагороди, внутрішній магазин. Вів планування й команду, захищали перед незалежною комісією.</p>
-      <p class="stack">React · Firebase · Trello</p>
-    </article>
-  </div>
-
-  <h2>Сертифікати</h2>
-  <ul class="certs">
-    <li>
-      <div><strong>Claude Certified Architect – Foundations</strong><span>Anthropic · серпень 2026</span></div>
-      <a href="https://www.credly.com/badges/b23cc56d-1d0b-4235-ba91-ff961f2d8bb4" target="_blank" rel="noopener">Credly ↗</a>
-    </li>
-    <li>
-      <div><strong>AWS Certified Cloud Practitioner</strong><span>Amazon Web Services · вересень 2026 · 775/1000</span></div>
-    </li>
-    <li>
-      <div><strong>Data Analytics &amp; Data Quality Engineering Basics</strong><span>EPAM Campus · липень 2024</span></div>
-      <a href="https://certificates.epam.com/certificates/b7e64249-9677-4aae-bf47-49b7545ab9b3" target="_blank" rel="noopener">сертифікат ↗</a>
-    </li>
-    <li>
-      <div><strong>AI Masterclass Excellence</strong><span>EPAM · 2024</span></div>
-    </li>
+<section class="joys" aria-labelledby="joys-h">
+  <h2 id="joys-h">Що робить мене щасливим</h2>
+  <ul>
+    <li style="--r:-12deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><span>кава</span></li>
+    <li style="--r:40deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><span>музика</span></li>
+    <li style="--r:110deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><span>вайб&shy;кодинг</span></li>
+    <li style="--r:-70deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><span>сир</span></li>
+    <li style="--r:160deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><span>шкідлива їжа</span></li>
+    <li style="--r:20deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><span>дивитись сни</span></li>
   </ul>
-
-  <h2>Стек</h2>
-  <dl class="skills">
-    <div><dt>Мови</dt><dd><ul class="tags"><li>Python</li><li>SQL</li><li>Bash</li><li>JavaScript</li></ul></dd></div>
-    <div><dt>AWS</dt><dd><ul class="tags"><li>Glue</li><li>S3</li><li>Redshift</li><li>Athena</li><li>CloudFormation</li><li>CloudWatch</li><li>Boto3</li></ul></dd></div>
-    <div><dt>Дані</dt><dd><ul class="tags"><li>ETL/ELT</li><li>якість даних</li><li>Pandas</li><li>dbt</li></ul></dd></div>
-    <div><dt>Бекенд</dt><dd><ul class="tags"><li>FastAPI</li><li>Docker</li><li>Node.js</li><li>Git</li><li>CI/CD</li></ul></dd></div>
-    <div><dt>Бази даних</dt><dd><ul class="tags"><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>MongoDB</li></ul></dd></div>
-    <div><dt>AI</dt><dd><ul class="tags"><li>Claude Code</li><li>n8n-агенти</li><li>промпт-інжиніринг</li></ul></dd></div>
-    <div><dt>ML / NLP</dt><dd><ul class="tags"><li>Transformers</li><li>LoRA</li><li>PyTorch</li><li>scikit-learn</li></ul></dd></div>
-  </dl>
-
-  <h2>Освіта</h2>
-  <div class="edu">
-    <p><strong>НУ «Львівська політехніка»</strong> · 2022–2026</p>
-    <p>Бакалавр, системний аналіз (Business Analysis &amp; Data Science)</p>
-  </div>
 </section>
 
+<section aria-labelledby="loves-h">
+  <h2 id="loves-h">Що я люблю</h2>
+  <div class="loves-grid">
+    <article class="love">
+      <div class="rod"></div>
+      <div class="mount"><div class="sheet">
+        <h3>Аніме</h3>
+        <ul class="tags">
+          <li class="fav">Євангеліон</li><li>Re:Zero</li><li>Наруто</li><li>Бліч</li><li>Сад слів</li>
+          <li>Місто, в якому мене немає</li><li>Твоє ім'я</li><li>SAO — перші сезони</li>
+        </ul>
+      </div></div>
+      <div class="rod rod-bottom"></div>
+    </article>
+    <article class="love">
+      <div class="rod"></div>
+      <div class="mount"><div class="sheet">
+        <h3>Манга</h3>
+        <ul class="tags">
+          <li>Sun Ken Rock</li><li>Tokyo Ghoul</li><li>The Flowers of Evil</li><li>GTO</li><li>Solo Leveling</li>
+          <li>Goodnight Punpun</li><li>Gantz</li><li>Blame!</li><li>Скелелаз</li><li>Vagabond</li>
+        </ul>
+        <p class="note">Колись ще Tower of God і Ranker Who Lives a Second Time.</p>
+      </div></div>
+      <div class="rod rod-bottom"></div>
+    </article>
+    <article class="love">
+      <div class="rod"></div>
+      <div class="mount"><div class="sheet">
+        <h3>Ранобе</h3>
+        <ul class="tags">
+          <li>Martial World</li><li>Відродження відомого на всю Піднебесну злодія</li>
+        </ul>
+        <p class="note">Подобається, як у них реальність поєднується з грою.</p>
+      </div></div>
+      <div class="rod rod-bottom"></div>
+    </article>
+  </div>
+  <p class="also">А ще хайку, японська міфологія й поети, ігри й гейміфікація.</p>
+</section>
+
+<section class="write" aria-labelledby="write-h">
+  <h2 id="write-h">Напиши мені</h2>
+  <p class="write-links">
+    <a class="btn btn-main" href="https://t.me/bober_bobro" rel="noopener" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Написати в Telegram</a>
+    <a href="https://www.instagram.com/andrian_hyriak/" rel="noopener" target="_blank">або в Instagram</a>
+  </p>
+  <p class="next"><a href="work/">Чим я займаюсь на роботі →</a></p>
+</section>
+
+</div>
 </main>
 
 <footer class="foot">

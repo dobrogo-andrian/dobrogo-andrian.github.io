@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>OG: about</title>
+<!-- Link preview card for / (1200x630). Render with: py tools/og.py about -->
+<style>
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 500 600; src: url(../../fonts/cormorant-garamond-normal-cyrillic.woff2) format('woff2'); unicode-range: U+0400-045F, U+0490-0491; }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 500 600; src: url(../../fonts/cormorant-garamond-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400; src: url(../../fonts/lora-italic-cyrillic.woff2) format('woff2'); unicode-range: U+0400-045F, U+0490-0491; }
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400; src: url(../../fonts/lora-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Lora'; font-weight: 400 700; src: url(../../fonts/lora-normal-cyrillic.woff2) format('woff2'); unicode-range: U+0400-045F, U+0490-0491; }
+@font-face { font-family: 'Lora'; font-weight: 400 700; src: url(../../fonts/lora-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+html, body { margin: 0; }
+body {
+  position: relative; width: 1200px; height: 630px; overflow: hidden;
+  background: #f4eee2; color: #3b352d; font-family: 'Lora', Georgia, serif;
+}
+.ink { position: absolute; left: 0; top: 0; width: 1200px; height: 300px; }
+.sun { position: absolute; top: 46px; right: 150px; width: 96px; height: 96px; border-radius: 50%; background: #b03a2e; opacity: .75; }
+.card { position: absolute; left: 120px; right: 90px; top: 196px; display: flex; align-items: center; gap: 60px; }
+.avatar { position: relative; flex: none; width: 300px; height: 300px; }
+.avatar img { position: absolute; inset: 30px; width: 240px; height: 240px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 7px #f4eee2; }
+.avatar svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-12deg); }
+.name-row { display: flex; align-items: center; gap: 22px; }
+h1 { margin: 0; font: 600 84px/1 'Cormorant Garamond', serif; color: #1d1a16; }
+.seal { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 52px; height: 76px; border-radius: 5px;
+  background: #b03a2e; color: #f7ecdf; font: 600 28px/1.02 'Cormorant Garamond', serif; transform: rotate(3deg);
+  box-shadow: inset 0 0 0 2.5px #b03a2e, inset 0 0 0 4.5px rgba(247, 236, 223, .75); }
+p { margin: 22px 0 0; font-style: italic; font-size: 33px; line-height: 1.45; }
+.url { margin-top: 26px; font-style: normal; font-size: 27px; color: #8f2c22; }
+</style>
+</head>
+<body>
+<svg class="ink" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1a16"/>
+      <stop offset="1" stop-color="#1d1a16" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#r)" opacity=".1" d="M0 100 L70 66 L130 80 L210 20 L270 54 L330 40 L400 80 L470 48 L540 82 L610 60 L700 100 L780 42 L850 66 L930 10 L1000 56 L1070 36 L1140 72 L1200 56 V300 H0Z"/>
+  <path fill="url(#r)" opacity=".16" d="M0 160 L60 132 L120 148 L190 98 L250 136 L320 116 L380 152 L450 108 L520 140 L560 124 L640 162 L720 120 L800 146 L860 108 L940 140 L1010 98 L1080 136 L1150 120 L1200 138 V300 H0Z"/>
+</svg>
+<div class="sun"></div>
+<div class="card">
+  <div class="avatar">
+    <img src="../../img/avatar.webp" alt="">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="#1d1a16" stroke-width="7" stroke-linecap="round"/>
+      <path d="M150 37 A88 88 0 1 0 185 92" fill="none" stroke="#1d1a16" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+    </svg>
+  </div>
+  <div>
+    <div class="name-row"><h1>Андріан Гиряк</h1><span class="seal"><span>А</span><span>Г</span></span></div>
+    <p>Мені 21. Живу в Дрогобичі, працюю з даними, читаю Біблію й досі люблю Євангеліон.</p>
+    <p class="url">dobrogo-andrian.github.io</p>
+  </div>
+</div>
+</body>
+</html>
