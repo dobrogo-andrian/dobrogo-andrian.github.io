@@ -1,0 +1,200 @@
+/* «Робота» (/work/), style A "Journal". Fonts: Manrope and Lora italic, SIL Open Font License
+   (fonts/OFL.txt); Lora normal for the shared header is declared in shell.css. */
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/manrope-normal-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/manrope-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(fonts/lora-italic-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(fonts/lora-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --bg: #f6f6f4;
+  --card: #fff;
+  --ink: #151515;
+  --ink-2: #2a2a2a;     /* intro line */
+  --muted: #5d5d5d;     /* secondary text: 6.1:1 on bg */
+  --faint: #6b6b6b;     /* small dates and years (the artboard's #767676 is 4.2:1): 4.9:1 on bg */
+  --line: #e4e4df;      /* card borders */
+  --rule: #dcdcd8;      /* section rules */
+  --pill: #f1f1ee;      /* tags inside white cards */
+  --accent: #2546d6;    /* 6.6:1 on bg, white on it 7.2:1 */
+  --accent-2: #1a34a6;  /* hover */
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Lora', Georgia, serif;
+
+  --shell-bg: var(--bg);
+  --shell-ink: var(--ink);
+  --shell-muted: var(--muted);
+  --shell-accent: var(--accent);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; }
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.2; }
+.nw { white-space: nowrap; }
+
+/* same width and sides as the shared header */
+.wrap { box-sizing: content-box; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- hero: phone puts the photo next to the name, so face, name, role and LinkedIn fit 390x700 ---------- */
+.hero {
+  display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 18px; align-items: center;
+  grid-template-areas: "photo name" "role role" "intro intro" "links links";
+  padding: 28px 0 44px;
+}
+.hero-text { display: contents; }
+.photo { grid-area: photo; position: relative; padding: 0 8px 8px 0; }
+.photo::before {
+  content: ""; position: absolute; right: 0; bottom: 0; width: calc(100% - 8px); height: calc(100% - 8px);
+  border: 2px solid var(--accent); border-radius: 14px;
+}
+.photo img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+h1 { grid-area: name; font-size: 34px; line-height: 1.08; letter-spacing: -.025em; }
+.role { grid-area: role; margin: 20px 0 0; font-size: 17px; font-weight: 600; line-height: 1.45; }
+.intro { grid-area: intro; margin: 10px 0 0; font: italic 400 18px/1.5 var(--serif); color: var(--ink-2); }
+
+.links { grid-area: links; list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.links li:first-child { grid-column: 1 / -1; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none;
+  font: 600 15px/1.2 var(--sans); white-space: nowrap; transition: background-color .15s, color .15s, border-color .15s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-main { min-height: 48px; background: var(--accent); border-color: var(--accent); color: #fff; font-size: 16px; }
+.btn-main:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+.btn svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- numbered sections ---------- */
+.sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 30px 0 44px; border-top: 1px solid var(--rule); }
+.num { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.sec h2 { margin-top: 2px; font-size: 24px; letter-spacing: -.01em; }
+.sub { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
+
+/* 01 experience: a strip where each segment's length is its duration in months (--m), then the roles */
+.tl { --now: 11.3; --k: 11px; display: grid; grid-template-columns: 44px minmax(0, 1fr); margin: 2px 0 8px; }
+.tl-row, .tl-axis { display: flex; flex-direction: column-reverse; }  /* phone: vertical, newest on top */
+.tl-axis { grid-column: 1; grid-row: 1; }
+.tl-row { grid-column: 2; grid-row: 1; }
+.tl-seg, .tl-axis > span { flex: none; min-width: 0; height: calc(var(--m) * var(--k)); }
+.tl-axis > span {
+  display: flex; align-items: flex-end; padding-bottom: 2px; border-bottom: 1px solid var(--faint);
+  font-size: 13px; line-height: 1.2; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tl-seg { position: relative; padding-left: 26px; }
+.tl-bar { position: absolute; left: 0; top: 0; bottom: 3px; width: 12px; border-radius: 3px; background: var(--accent); }
+.is-study .tl-bar { background: transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+/* the current role: a ringed dot at its open end, like the current point of the path on / */
+.is-now .tl-bar::after {
+  content: ""; position: absolute; left: 1px; top: 1px; width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 2px var(--accent);
+}
+.tl-t { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.tl-s { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.tl-t, .tl-s { overflow-wrap: anywhere; }
+
+.job { padding: 22px 0 0; margin-top: 22px; border-top: 1px solid var(--line); }
+.when { margin: 0; font-size: 14px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+.job h3 { margin: 2px 0 8px; font-size: 20px; letter-spacing: -.01em; }
+.job h3 span { color: var(--muted); font-weight: 500; white-space: nowrap; }
+.job p { margin: 0 0 8px; }
+.job ul { margin: 0 0 10px; padding-left: 20px; }
+.job li { margin-bottom: 4px; }
+.job li::marker { color: var(--accent); }
+.stack { color: var(--muted); font-size: 14px !important; }
+
+/* 02 projects */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.card { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.kicker { margin: 0; font-size: 13px; font-weight: 600; color: var(--accent); }
+.card h3 { font-size: 19px; letter-spacing: -.01em; }
+.card p { margin: 0; font-size: 15px; }
+.card .tags { margin-top: auto; padding-top: 4px; }
+.card .tags li { background: var(--pill); border-color: var(--pill); font-size: 13px; }
+
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 14px; line-height: 1.5; }
+
+/* 03 certificates */
+.certs { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.certs li { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; }
+.certs li + li { border-top: 1px solid var(--line); }
+.certs strong { font-weight: 600; }
+.certs span { color: var(--muted); font-size: 14px; }
+.certs a { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0 -12px; font-size: 14px; font-weight: 600; }
+
+/* 04 stack */
+.skills { display: grid; gap: 18px; }
+.skills h3 { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+
+/* 05 education */
+.edu { margin-top: 0; padding-top: 0; border-top: 0; }
+.edu h3 { margin: 2px 0 4px; font-size: 20px; letter-spacing: -.01em; }
+.edu p { margin: 0; }
+
+/* ---------- end ---------- */
+.end { padding: 30px 0 8px; border-top: 2px solid var(--ink); }
+.end h2 { font-size: 28px; letter-spacing: -.02em; }
+.end .links { margin-top: 18px; }
+.next { margin: 28px 0 0; font-size: 17px; font-weight: 600; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot { padding-top: 20px; padding-bottom: 36px; color: var(--muted); font-size: 14px; }
+
+/* ---------- from 720px: horizontal timeline, wider sides ---------- */
+@media (min-width: 720px) {
+  .wrap { padding: 0 32px; }
+  body { font-size: 17px; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { padding: 0 20px; }
+
+  .tl { display: block; margin: 4px 0 12px; }
+  .tl-row, .tl-axis { flex-direction: row; }
+  .tl-seg, .tl-axis > span { flex: var(--m) 1 0%; height: auto; }
+  .tl-axis > span { align-items: flex-start; height: 26px; padding: 0 0 0 6px; border-bottom: 0; border-left: 1px solid var(--faint); }
+  .tl-seg { padding: 0; }
+  .tl-t, .tl-s { padding-right: 10px; }
+  .tl-bar { position: relative; display: block; left: auto; top: auto; bottom: auto; width: auto; height: 12px; margin: 0 3px 12px 0; }
+  .is-now .tl-bar { margin-right: 0; }
+  .is-now .tl-bar::after { left: auto; right: 1px; }
+
+  .certs li { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 20px; padding: 12px 20px; }
+  .certs a { margin: 0; }
+
+  /* stack: one row per group, the group name in a column of its own */
+  .skills { gap: 12px; }
+  .skills > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 16px; align-items: baseline; }
+  .skills h3 { margin: 0; }
+}
+
+/* ---------- from 960px: hero side by side, section titles in a left column ---------- */
+@media (min-width: 960px) {
+  .hero { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "photo text"; column-gap: 64px; padding: 56px 0 80px; }
+  .hero-text { grid-area: text; display: flex; flex-direction: column; }
+  .photo { padding: 0 18px 18px 0; }
+  .photo::before { width: calc(100% - 18px); height: calc(100% - 18px); border-radius: 18px; }
+  .photo img { border-radius: 18px; }
+  h1 { font-size: 52px; }
+  .role { margin-top: 16px; font-size: 20px; }
+  .intro { margin-top: 14px; font-size: 22px; max-width: 34em; }
+  .links { margin-top: 28px; }
+
+  .sec { grid-template-columns: 200px minmax(0, 1fr); gap: 48px; padding: 40px 0 72px; }
+  .sec h2 { font-size: 26px; }
+
+  .job { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 24px; }
+  .job .when { padding-top: 4px; }
+  .job h3 { margin-top: 0; }
+
+  .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding-top: 40px; }
+  .end h2 { font-size: 36px; }
+  .end .links { margin: 0; }
+  .next { flex-basis: 100%; margin-top: 8px; }
+}

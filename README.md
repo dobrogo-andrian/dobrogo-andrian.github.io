@@ -5,20 +5,20 @@
 | Сторінка | Адреса | Для кого | Файли |
 |---|---|---|---|
 | Про мене | `/` | знайомство: посилання з Telegram та Instagram | `index.html`, `about.css` |
-| Робота | `/work/` | рекрутери й колеги: LinkedIn, резюме | `work/index.html`, поки що `style.css` (старий стиль, до редизайну) |
+| Робота | `/work/` | рекрутери й колеги: LinkedIn, резюме | `work/index.html`, `work.css` |
 | Зараз | `/now/` | прогрес: Біблія, тренування, проєкти | ще не зроблена |
 
 - Спільна шапка — `shell.css` і однакова розмітка `<header class="shell">` на кожній сторінці; сторінка задає лише кольори через `--shell-bg`, `--shell-ink`, `--shell-muted`, `--shell-accent`.
 - Старі посилання `/#work` ведуть на `/work/` (скрипт у `<head>` головної).
 - Шляхи між сторінками відносні, тож сайт працює і з кореня домену, і з підтеки.
 
-Статичні HTML і CSS, без збірки. Шрифти Cormorant Garamond і Lora — SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)); іконки — Feather (MIT).
+Статичні HTML і CSS, без збірки; на `/work/` — кілька рядків JS, що дотягують поточну посаду на часовій лінії до сьогодні. Шрифти свої, з `fonts/` (cyrillic і latin): Cormorant Garamond, Lora і Manrope — SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)); іконки — Feather (MIT).
 
 ## Інструменти — `tools/` (не публікуються, див. `_config.yml`)
 
 Потрібні Python з Pillow і Chrome.
 
 - `py tools/shots.py` — скріншоти всіх сторінок на ширинах 1440, 390 і 360 плюс перший екран 390×700; `py tools/shots.py about --widths 390` — вибірково. Сам піднімає локальний сервер; для ширини телефона вантажить сторінку в `<iframe>` потрібної ширини. Виводить висоту сторінки й елементи, що вилазять за край.
-- `py tools/og.py about` — картка для прев'ю посилань (1200×630) з шаблону `tools/og/about.html` у `img/og-about.jpg`.
+- `py tools/og.py about` — картка для прев'ю посилань (1200×630) з шаблону `tools/og/<сторінка>.html` в `img/og-<сторінка>.jpg`; є `about` і `work`, без назви — усі.
 
 Переглянути вручну: `py -m http.server 8765` з кореня сайту, далі http://localhost:8765/ (з `file://` сторінки між собою не працюють).
