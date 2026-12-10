@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>OG: now</title>
+<!-- Link preview card for /now/ (1200x630), dark style C like the page. Render with: py tools/og.py now
+     No numbers on it: the card is cached by Telegram and the like, while the page changes. -->
+<style>
+@font-face { font-family: 'Inter'; font-weight: 300 600; src: url(../../fonts/inter-normal-cyrillic.woff2) format('woff2'); unicode-range: U+0400-045F, U+0490-0491; }
+@font-face { font-family: 'Inter'; font-weight: 300 600; src: url(../../fonts/inter-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+html, body { margin: 0; }
+body {
+  position: relative; width: 1200px; height: 630px; overflow: hidden; box-sizing: border-box;
+  display: flex; align-items: center; gap: 72px; padding: 0 90px 0 96px;
+  background: #111318; color: #eceef2; font-family: 'Inter', sans-serif;
+}
+.photo { flex: none; width: 340px; height: 340px; padding: 6px; box-sizing: border-box; border: 2px solid #e9c46a; border-radius: 26px; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+.label { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 22px; font-weight: 600; letter-spacing: .16em; color: #e9c46a; }
+.label::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #e9c46a; box-shadow: 0 0 0 7px rgba(233, 196, 106, .18); }
+h1 { margin: 26px 0 0; font-size: 72px; font-weight: 300; line-height: 1.05; letter-spacing: -.02em; }
+.what { margin: 24px 0 0; font-size: 32px; font-weight: 400; line-height: 1.35; color: #c9ced8; }
+.url { margin: 34px 0 0; font-size: 24px; font-weight: 500; color: #8a919e; }
+</style>
+</head>
+<body>
+<div class="photo"><img src="../../img/avatar-about.webp" alt=""></div>
+<div>
+  <p class="label">ЗАРАЗ</p>
+  <h1>Андріан Гиряк</h1>
+  <p class="what">Що я читаю й над якими<br>проєктами працюю</p>
+  <p class="url">dobrogo-andrian.github.io/now</p>
+</div>
+</body>
+</html>

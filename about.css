@@ -179,7 +179,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .wrap > .write > h2::after { content: none; }
 .write-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; margin: 0; }
 .write-links > a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
-.next { margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 18px; }
+.next { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 18px; }
 .next a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .foot {

@@ -1,0 +1,126 @@
+/* «Зараз» (/now/), style C "Character": dark, the same palette as the personal dashboard.
+   Font: Inter (SIL Open Font License, fonts/OFL.txt), 300 for the big numbers; Lora for the shared
+   header is declared in shell.css. Data comes from now.json (scripts/site_now.py in the self repo). */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 600; font-display: swap;
+  src: url(fonts/inter-normal-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 600; font-display: swap;
+  src: url(fonts/inter-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --bg: #111318;
+  --card: #171a21;
+  --line: #2c303a;      /* card borders, empty-tile fill, pills: the track colour of the dashboard */
+  --ink: #eceef2;       /* 15:1 on card */
+  --ink-2: #c9ced8;     /* 11:1 */
+  --ink-3: #a9afbb;     /* paused project: 7.9:1 */
+  --muted: #8a919e;     /* labels and secondary text: 5.5:1 on card */
+  --slot: #6b7180;      /* outline of an unread book: 3.6:1 on card, so empty tiles count too */
+  --read: #4eb0be;      /* reading = teal, as on the dashboard: 6.9:1 on card, 5.2:1 on an empty tile */
+  --accent: #e9c46a;    /* gold: what is happening now; 10.4:1 on card, dark text on it 11:1 */
+  --sans: 'Inter', system-ui, -apple-system, Roboto, 'Segoe UI', sans-serif;
+
+  --shell-bg: var(--bg);
+  --shell-ink: var(--ink);
+  --shell-muted: var(--muted);
+  --shell-accent: var(--accent);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* same width and sides as the shared header */
+.wrap { box-sizing: content-box; max-width: 1120px; margin: 0 auto; padding: 0 16px 40px; }
+
+.top { padding: 24px 0 18px; }
+h1 { font-size: 30px; font-weight: 300; line-height: 1.15; letter-spacing: -.01em; }
+.updated { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.updated time { color: var(--ink-2); }
+
+.cards { display: grid; gap: 14px; align-items: start; }
+.card {
+  min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+}
+.card h2 { font-size: 13px; font-weight: 600; line-height: 20px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.empty { margin-top: 12px; color: var(--muted); }
+
+/* ---------- Bible: one tile per book, rows by group, canonical order ---------- */
+.bible { container: bible / inline-size; }
+.bible-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
+.big { font-size: 40px; font-weight: 300; line-height: 1; white-space: nowrap; }
+.big .of { color: var(--muted); }
+.big-sub { margin-top: 2px; font-size: 14px; color: var(--muted); }
+
+.shelf { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.grp { display: grid; gap: 5px; }
+.grp-name { display: flex; gap: 8px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.grp-name .n { color: var(--muted); }
+.grp.is-done .grp-name > span:first-child { color: var(--read); }
+.grp.is-now .grp-name > span:first-child { color: var(--accent); }
+/* every row has 21 columns (the longest group, the Epistles), so a tile is the same size everywhere
+   and the length of a row is the number of books in the group */
+.tiles { display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); gap: 3px; max-width: 440px; }
+.tile { aspect-ratio: 5 / 7; border-radius: 2px; background: var(--line); box-shadow: inset 0 0 0 1px var(--slot); }
+.tile.is-read { background: var(--read); box-shadow: none; }
+.tile.is-now { background: transparent; box-shadow: inset 0 0 0 2px var(--accent); animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse {
+  0% { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 0 rgba(233, 196, 106, .55); }
+  100% { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 8px rgba(233, 196, 106, 0); }
+}
+.current { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+.current strong { font-weight: 600; color: var(--accent); }
+
+@container bible (min-width: 520px) {
+  .grp { grid-template-columns: 168px minmax(0, 1fr); align-items: center; column-gap: 16px; }
+  .grp-name { justify-content: space-between; }
+  .tiles { gap: 4px; }
+}
+
+/* ---------- projects ---------- */
+.projects ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.proj { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 12px 0; }
+.proj + .proj { border-top: 1px solid var(--line); }
+.proj:last-child { padding-bottom: 0; }
+.proj-t { font-weight: 600; }
+.proj-a { font-size: 14px; color: var(--muted); text-wrap: pretty; }
+.pill {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--line); font-size: 13px; color: var(--ink);
+}
+.pill svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.proj.is-paused .proj-t { color: var(--ink-3); }
+.proj.is-paused .pill { border-style: dashed; border-color: var(--slot); background: transparent; color: var(--muted); }
+
+/* ---------- end: write to me, other pages ---------- */
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 22px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px;
+  border-radius: 10px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none;
+}
+.btn:hover { background: #f1d48a; color: var(--bg); }
+.btn svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.next { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.next a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); }
+.next a:hover { color: var(--accent); }
+
+@media (min-width: 720px) {
+  .wrap { padding: 0 32px 40px; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 40px 0 24px; }
+  h1 { font-size: 36px; }
+  .updated { margin-top: 0; font-size: 15px; }
+  .card { padding: 26px 28px; }
+  .big { font-size: 48px; }
+  .end { margin-top: 28px; }
+}
+@media (min-width: 960px) {
+  .cards { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.is-now { animation: none; }
+}

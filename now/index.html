@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Андріан Гиряк — Зараз</title>
+<meta name="description" content="Що в мене зараз: скільки книг Біблії я вже прочитав і над якими проєктами працюю. Сторінка оновлюється з моїх даних.">
+<meta name="theme-color" content="#111318">
+<link rel="canonical" href="https://dobrogo-andrian.github.io/now/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://dobrogo-andrian.github.io/now/">
+<meta property="og:title" content="Андріан Гиряк — що в мене зараз">
+<meta property="og:description" content="Скільки книг Біблії я вже прочитав і над якими проєктами працюю.">
+<meta property="og:image" content="https://dobrogo-andrian.github.io/img/og-now.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/inter-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../now.css">
+</head>
+<body>
+
+<header class="shell">
+  <a class="shell-id" href="../">Андріан Гиряк</a>
+  <nav class="shell-nav" aria-label="Сторінки">
+    <a href="../">Про мене</a>
+    <a href="../work/">Робота</a>
+    <a href="./" aria-current="page">Зараз</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<div class="top">
+  <h1>Що в мене зараз</h1>
+  <p class="updated" id="updated">оновлено <time>…</time></p>
+</div>
+
+<!-- Filled from now.json by the script at the end; without it every card says «немає даних». -->
+<div class="cards">
+  <section class="card bible" aria-labelledby="bible-h">
+    <div class="bible-head">
+      <div>
+        <h2 id="bible-h">Біблія</h2>
+        <p class="big-sub">прочитано книг</p>
+      </div>
+      <p class="big num" id="bible-n" aria-hidden="true"></p>
+    </div>
+    <div id="bible-body"></div>
+  </section>
+
+  <section class="card projects" aria-labelledby="proj-h">
+    <h2 id="proj-h">Проєкти</h2>
+    <div id="proj-body"></div>
+  </section>
+</div>
+
+<div class="end">
+  <!-- Icon: Feather (MIT) -->
+  <a class="btn" href="https://t.me/bober_bobro" rel="me noopener" target="_blank">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Написати в Telegram</a>
+  <p class="next"><a href="../">Про мене →</a><a href="../work/">Чим я займаюсь на роботі →</a></p>
+</div>
+
+</main>
+
+<script>
+(() => {
+  // canonical order of the 66 books; a row per group
+  const GROUPS = [['Закон', 5], ['Історичні', 12], ['Поетичні', 5], ['Пророки', 17],
+                  ['Євангелія й Дії', 5], ['Послання', 21], ["Об'явлення", 1]];
+  const MONTHS = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня',
+                  'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const empty = box => box.replaceChildren(el('p', 'empty', 'немає даних'));
+
+  function updated(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    const p = $('updated');
+    if (!m || !MONTHS[m[2] - 1]) { p.textContent = 'оновлено: немає даних'; return; }
+    const t = el('time', '', `${+m[3]} ${MONTHS[m[2] - 1]} ${m[1]}`);
+    t.dateTime = iso;
+    p.replaceChildren('оновлено ', t);
+  }
+
+  function bible(b) {
+    const box = $('bible-body');
+    const ok = b && b.books === 66 && Number.isInteger(b.read) && b.read >= 0 && b.read <= 66;
+    if (!ok) { empty(box); return; }
+    const read = b.read, cur = read < 66 && b.current ? read : -1;   // read in order: the next book is the current one
+    const big = $('bible-n');
+    big.replaceChildren(String(read), el('span', 'of', ' / 66'));
+    $('bible-h').setAttribute('aria-label', `Біблія: прочитано ${read} з 66 книг`);
+
+    const shelf = el('ol', 'shelf');
+    let start = 0;
+    for (const [name, count] of GROUPS) {
+      const done = Math.max(0, Math.min(count, read - start));
+      const li = el('li', 'grp' + (done === count ? ' is-done' : '') + (cur >= start && cur < start + count ? ' is-now' : ''));
+      const label = el('p', 'grp-name');
+      label.append(el('span', '', name), el('span', 'n num', `${done}/${count}`));
+      const tiles = el('div', 'tiles');
+      tiles.setAttribute('aria-hidden', 'true');
+      for (let i = start; i < start + count; i++)
+        tiles.append(el('span', 'tile' + (i < read ? ' is-read' : i === cur ? ' is-now' : '')));
+      li.append(label, tiles);
+      shelf.append(li);
+      start += count;
+    }
+    box.replaceChildren(shelf);
+    if (cur >= 0) {
+      const p = el('p', 'current', 'Зараз читаю — ');
+      p.append(el('strong', '', b.current));
+      box.append(p);
+    }
+  }
+
+  function projects(list) {
+    const box = $('proj-body');
+    const rows = (Array.isArray(list) ? list : []).filter(p => p && typeof p.title === 'string' && p.title);
+    if (!rows.length) { empty(box); return; }
+    const ul = el('ul');
+    for (const p of rows) {
+      const paused = p.state === 'пауза';
+      const li = el('li', 'proj' + (paused ? ' is-paused' : ''));
+      const text = el('div');
+      text.append(el('p', 'proj-t', p.title));
+      if (p.about) text.append(el('p', 'proj-a', p.about));
+      li.append(text);
+      if (p.state) {
+        const pill = el('span', 'pill');
+        if (paused) pill.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>';
+        pill.append(p.state);
+        li.append(pill);
+      }
+      ul.append(li);
+    }
+    box.replaceChildren(ul);
+  }
+
+  fetch('now.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : null)
+    .catch(() => null)
+    .then(d => { d = d && typeof d === 'object' ? d : {}; updated(d.updated); bible(d.bible); projects(d.projects); });
+})();
+</script>
+
+</body>
+</html>
