@@ -149,13 +149,14 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .scroll img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; outline: 1px solid rgba(180, 154, 98, .55); outline-offset: 3px; }
 
 /* what makes me happy: plain ensō circles, all the same — nothing here is ranked */
-.joys ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+.joys ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .joys li {
-  position: relative; width: 124px; height: 124px; display: flex; align-items: center; justify-content: center;
-  padding: 0 18px; text-align: center; font: 600 19px/1.1 var(--serif-display); color: var(--ink);
+  position: relative; width: 116px; height: 116px; display: flex; align-items: center; justify-content: center;
+  padding: 0 17px; text-align: center; font: 600 18px/1.1 var(--serif-display); color: var(--ink);
 }
 .joys svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(var(--r, 0deg)); }
 .joys li span { position: relative; }
+.joys li { overflow: hidden; } /* the rotated ring's box must not widen the page; the ring itself stays inside */
 
 /* what I love: hanging scrolls with tags */
 .loves-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px; }
@@ -209,8 +210,8 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops span:not(.dot) { font-size: 13px; }
   .who { grid-template-columns: 1fr; }
   .who .scroll { grid-column: 1; grid-row: auto; width: 200px; margin: 14px auto 0; }
-  .joys ul { display: grid; grid-template-columns: repeat(3, minmax(0, 96px)); gap: 6px 12px; }
-  .joys li { width: 100%; height: auto; aspect-ratio: 1; padding: 0 13px; font-size: 15.5px; }
+  .joys ul { gap: 6px 8px; }
+  .joys li { width: min(88px, (100% - 24px) / 4); height: auto; aspect-ratio: 1; padding: 0 10px; font-size: 14.5px; }
   .loves-grid { gap: 20px; }
   .love h3 { font-size: 24px; margin-bottom: 8px; }
   .tags li { font-size: 14.5px; }
@@ -218,6 +219,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 }
 @media (max-width: 370px) {
   .path-stops strong { font-size: 17.5px; }
+  .joys li { padding: 0 9px; font-size: 13.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

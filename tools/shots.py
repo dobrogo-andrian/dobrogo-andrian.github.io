@@ -61,10 +61,18 @@ f.addEventListener('load', async () => {
   await Promise.all([...d.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
   const h = Math.ceil(d.documentElement.getBoundingClientRect().height);
   if (FIT) f.style.height = h + 'px';
+  const inside = r => r.right <= W + 0.5 && r.left >= -0.5;
+  // an element past the edge counts only if no ancestor inside the page clips it
+  const clipped = e => {
+    for (let a = e.parentElement; a && a !== d.body; a = a.parentElement)
+      if (f.contentWindow.getComputedStyle(a).overflowX !== 'visible' && inside(a.getBoundingClientRect())) return true;
+    return false;
+  };
   const out = [...d.body.querySelectorAll('*')].filter(e => {
     const r = e.getBoundingClientRect();
-    return r.width > 0 && (r.right > W + 0.5 || r.left < -0.5);
+    return r.width > 0 && !inside(r) && !clipped(e);
   });
+  if (d.documentElement.scrollWidth > W) out.unshift({tagName: 'SCROLLS-SIDEWAYS', className: ''});
   document.title = 'H=' + h + ';X=' + out.length + ';' + out.slice(0, 6).map(name).join(' ');
 });
 </script></body></html>"""
@@ -136,7 +144,8 @@ def shot(exe, profile, base, page, width, height, out, fit):
     else:
         over, names = None, ''
     tmp = out.with_suffix('.raw.png')
-    chrome(exe, profile, f'{base}/__shot__?src={quote(src)}&w={width}&h={height}', window_w, height, f'--screenshot={tmp}')
+    # headless Chrome makes no shot in a very low window; the shot is cropped to the page anyway
+    chrome(exe, profile, f'{base}/__shot__?src={quote(src)}&w={width}&h={height}', window_w, max(height, 200), f'--screenshot={tmp}')
     if not tmp.exists():
         sys.exit(f'Chrome made no screenshot for {page} at {width}px')
     with Image.open(tmp) as im:
