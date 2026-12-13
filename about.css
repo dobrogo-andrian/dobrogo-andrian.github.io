@@ -149,7 +149,10 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .scroll img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; outline: 1px solid rgba(180, 154, 98, .55); outline-offset: 3px; }
 
 /* photos: real life in daylight, prints on parchment; only me in them, nobody else's face */
-.shots-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.shots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* what is around me: smaller square shots under mine */
+.shots-around { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
+.shots-around .shot img { aspect-ratio: 1; }
 .shot {
   position: relative; margin: 0; padding: 6px; background: var(--parchment);
   box-shadow: 0 0 0 1px var(--line), 0 8px 18px rgba(40, 28, 16, .12);
@@ -239,9 +242,12 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops span:not(.dot) { font-size: 13px; }
   .who { grid-template-columns: 1fr; }
   .who .scroll { grid-column: 1; grid-row: auto; width: 170px; margin: 14px auto 0; }
-  .shots-grid { gap: 8px; }
+  .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .shot { padding: 4px; }
   .shot img { aspect-ratio: 2 / 3; }
+  .shot-wide { grid-column: 1 / -1; }
+  .shot-wide img { aspect-ratio: 4 / 3; }
+  .shots-around { margin-top: 8px; }
   .shot figcaption { left: 10px; bottom: 10px; max-width: calc(100% - 20px); font-size: 13px; }
   .joys ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .joys li { grid-template-columns: 42px minmax(0, 1fr); column-gap: 14px; }
