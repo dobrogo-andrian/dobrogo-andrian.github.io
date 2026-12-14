@@ -309,6 +309,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .shot-wide { grid-column: 1 / -1; }
   .shot-wide img { aspect-ratio: 4 / 3; }
   .shot figcaption { left: 10px; bottom: 10px; max-width: calc(100% - 20px); font-size: 13px; }
+  .shot .cap-long { display: none; }  /* half-width cell: «Кам'янець-Подільський» would wrap over the photo */
   .joys ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .joy summary { grid-template-columns: 42px minmax(0, 1fr); column-gap: 14px; }
   .joy summary svg { width: 42px; height: 42px; }
