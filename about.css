@@ -185,7 +185,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .joy summary > span { font-size: 16px; line-height: 1.5; }
 .joy-more { margin: 12px 0 4px 68px; }
 .joy-photo { max-width: 340px; }
-.shot.joy-photo img { aspect-ratio: 4 / 3; }  /* beats the phone rule for portrait shots */
+.shot.joy-photo img { aspect-ratio: 3 / 4; }  /* the whole frame, with the café reflected in the glass; beats the phone rule */
 .tracks { list-style: none; margin: 0; padding: 0; counter-reset: t; display: flex; flex-direction: column; }
 .tracks li { counter-increment: t; border-top: 1px solid var(--line); }
 .tracks li:last-child { border-bottom: 1px solid var(--line); }
