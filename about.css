@@ -111,7 +111,8 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 /* the road runs into a real photo of trees in fog, printed like ink on the paper */
 .path-fog {
   position: absolute; right: 0; top: 0; width: 30%; height: calc(var(--map) * .86); object-fit: cover; object-position: 50% 30%;
-  mix-blend-mode: multiply; opacity: .55; filter: grayscale(1) contrast(1.15); pointer-events: none;
+  /* fog pushed to paper white, only the branches stay — faint, like the ridges beside it */
+  mix-blend-mode: multiply; opacity: .4; filter: grayscale(1) contrast(1.8) brightness(1.45) sepia(.25); pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 40%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 40%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
@@ -315,7 +316,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops .later::before { content: none; }
   .path-stops .later { padding-bottom: 0; min-height: 120px; }
   .path-stops strong { font-size: 21px; }
-  .path-fog { top: auto; bottom: -24px; width: 70%; height: 180px;
+  .path-fog { top: auto; bottom: -24px; width: 70%; height: 180px; opacity: .55; filter: grayscale(1) contrast(1.15);
     -webkit-mask-image: linear-gradient(to right, transparent, #000 45%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 45%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent); }
   .who { grid-template-columns: 1fr; }
