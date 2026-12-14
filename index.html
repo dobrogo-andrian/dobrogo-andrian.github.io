@@ -85,12 +85,6 @@
     <figure class="shot" style="--pos:50% 100%"><img src="img/gallery-pompeii.webp" width="540" height="960" loading="lazy" alt="Андріан жартома показує біцепси на вузькій вуличці Помпеїв"><figcaption>Помпеї · 2026</figcaption></figure>
     <figure class="shot shot-wide" style="--pos:50% 50%"><img src="img/gallery-kamianets.webp" width="1200" height="900" loading="lazy" alt="Андріан на тлі фортеці в Кам'янці-Подільському на заході сонця"><figcaption>Кам'янець-Подільський · 2025</figcaption></figure>
   </div>
-  <div class="shots-grid shots-around">
-    <figure class="shot"><img src="img/gallery-cat.webp" width="640" height="640" loading="lazy" alt="Висловухий кіт з блакитними очима"></figure>
-    <figure class="shot"><img src="img/gallery-dog.webp" width="640" height="640" loading="lazy" alt="Пухнастий пес показує язика на зеленій траві"></figure>
-    <figure class="shot"><img src="img/gallery-nest.webp" width="640" height="640" loading="lazy" alt="Пташенята з розкритими дзьобами в гнізді"></figure>
-    <figure class="shot"><img src="img/gallery-fog.webp" width="640" height="640" loading="lazy" alt="Голі дерева в тумані"></figure>
-  </div>
 </section>
 
 <section class="who" aria-labelledby="who-h">
@@ -111,11 +105,36 @@
 
 <section class="joys" aria-labelledby="joys-h">
   <h2 id="joys-h">Що робить мене щасливим</h2>
+  <!-- each joy opens on tap; name="joy" keeps one open at a time -->
   <ul>
-    <li style="--r:-12deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg><b>кава</b><span>пару разів на тиждень, найкраще — з кимось у кав'ярні</span></li>
-    <li style="--r:40deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg><b>музика</b><span>плейлисти з аніме-дівчиною на фоні хрущовок і дворів — оця особлива слов'янська депресія</span></li>
-    <li style="--r:110deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg><b>вайбкодинг</b><span>зараз будую систему про своє життя: документ, мої дані й <span class="nw">AI-агент</span>, який з ними працює</span></li>
-    <li style="--r:-140deg"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg><b>живе спілкування</b><span>краще вдвох чи втрьох, ніж у великій компанії</span></li>
+    <li><details class="joy" name="joy" style="--r:-12deg">
+      <summary><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg><b>кава</b><span>пару разів на тиждень, найкраще — з кимось у кав'ярні</span></summary>
+      <div class="joy-more">
+        <figure class="shot joy-photo"><img src="img/joy-coffee.webp" width="900" height="675" loading="lazy" alt="Дві червоні чашки з-під кави на дерев'яному столику в кав'ярні"><figcaption>2024</figcaption></figure>
+      </div>
+    </details></li>
+    <li><details class="joy" name="joy" style="--r:40deg">
+      <summary><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg><b>музика</b><span>плейлисти з аніме-дівчиною на фоні хрущовок і дворів — оця особлива слов'янська депресія</span></summary>
+      <div class="joy-more">
+        <ol class="tracks">
+          <li><a href="https://www.youtube.com/watch?v=Non3s1DgTDo" rel="noopener" target="_blank"><b>Аптека</b><span>Валентин Стрикало</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=aksnDuHI9To" rel="noopener" target="_blank"><b>this girl</b><span>Elijah Who</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=FV7gw26T5V8" rel="noopener" target="_blank"><b>Broken Pieces</b><span>Apocalyptica feat. Lacey</span></a></li>
+        </ol>
+      </div>
+    </details></li>
+    <li><details class="joy" name="joy" style="--r:110deg">
+      <summary><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg><b>вайбкодинг</b><span>зараз будую систему про своє життя: документ, мої дані й <span class="nw">AI-агент</span>, який з ними працює</span></summary>
+      <div class="joy-more">
+        <a class="joy-link" href="now/#proj-h">Над чим працюю зараз →</a>
+      </div>
+    </details></li>
+    <li><details class="joy" name="joy" style="--r:-140deg">
+      <summary><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M160 48 A84 84 0 1 0 181 106" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg><b>живе спілкування</b><span>краще вдвох чи втрьох, ніж у великій компанії</span></summary>
+      <div class="joy-more">
+        <a class="joy-link" href="https://t.me/bober_bobro" rel="noopener" target="_blank">Напиши мені в Telegram →</a>
+      </div>
+    </details></li>
   </ul>
   <p class="joys-also">І ще — сир, шкідлива їжа й дивитись&nbsp;сни.</p>
 </section>
@@ -123,16 +142,20 @@
 <section aria-labelledby="loves-h">
   <h2 id="loves-h">Що я люблю</h2>
   <div class="loves-grid">
+    <!-- favourites first, with covers; every title opens a card with a cover and a short description (about.js, data in #works below) -->
     <article class="love">
       <div class="rod"></div>
       <div class="mount"><div class="sheet">
         <h3>Аніме</h3>
-        <ul class="tags">
-          <li class="fav">Євангеліон</li><li>Re:Zero</li><li>Наруто</li>
+        <ul class="favs">
+          <li><button type="button" class="work" data-work="kimi"><img src="img/works/kimi-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Твоє ім'я</b><small>Макото Сінкай · 2016</small></span></button></li>
+          <li><button type="button" class="work" data-work="kotonoha"><img src="img/works/kotonoha-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Сад слів</b><small>Макото Сінкай · 2013</small></span></button></li>
+          <li><button type="button" class="work" data-work="gto"><img src="img/works/gto-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>GTO</b><small>Норіюкі Абе · 1999</small></span></button></li>
+          <li><button type="button" class="work" data-work="champloo"><img src="img/works/champloo-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Samurai Champloo</b><small>Сінітіро Ватанабе · 2004</small></span></button></li>
         </ul>
-        <details class="more"><summary><span>ще 5</span></summary>
+        <details class="more"><summary><span>ще 6</span></summary>
           <ul class="tags">
-            <li>Бліч</li><li>Сад слів</li><li>Місто, в якому мене немає</li><li>Твоє ім'я</li><li>SAO — перші сезони</li>
+            <li><button type="button" class="work" data-work="eva">Євангеліон</button></li><li><button type="button" class="work" data-work="rezero">Re:Zero</button></li><li><button type="button" class="work" data-work="naruto">Наруто</button></li><li><button type="button" class="work" data-work="bleach">Бліч</button></li><li><button type="button" class="work" data-work="erased">Місто, в якому мене немає</button></li><li><button type="button" class="work" data-work="sao">SAO — перші сезони</button></li>
           </ul>
         </details>
         <p class="note">Давно не дивлюсь: з класикою здебільшого вже ознайомився, а онгоїнги не люблю.</p>
@@ -143,12 +166,16 @@
       <div class="rod"></div>
       <div class="mount"><div class="sheet">
         <h3>Манга</h3>
-        <ul class="tags">
-          <li>Sun Ken Rock</li><li>Tokyo Ghoul</li><li>The Flowers of Evil</li>
+        <ul class="favs">
+          <li><button type="button" class="work" data-work="flowers"><img src="img/works/flowers-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>The Flowers of Evil</b><small>Сюдзо Осімі · 2009</small></span></button></li>
+          <li><button type="button" class="work" data-work="punpun"><img src="img/works/punpun-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Goodnight Punpun</b><small>Ініо Асано · 2007</small></span></button></li>
+          <li><button type="button" class="work" data-work="blame"><img src="img/works/blame-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Blame!</b><small>Цутому Ніхей · 1997</small></span></button></li>
+          <li><button type="button" class="work" data-work="gantz"><img src="img/works/gantz-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Gantz</b><small>Хіроя Оку · 2000</small></span></button></li>
+          <li><button type="button" class="work" data-work="vagabond"><img src="img/works/vagabond-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Vagabond</b><small>Такехіко Іноуе · 1998</small></span></button></li>
         </ul>
-        <details class="more"><summary><span>ще 7</span></summary>
+        <details class="more"><summary><span>ще 9</span></summary>
           <ul class="tags">
-            <li>GTO</li><li>Solo Leveling</li><li>Goodnight Punpun</li><li>Gantz</li><li>Blame!</li><li>Скелелаз</li><li>Vagabond</li>
+            <li><button type="button" class="work" data-work="sunken">Sun Ken Rock</button></li><li><button type="button" class="work" data-work="ghoul">Tokyo Ghoul</button></li><li><button type="button" class="work" data-work="solo">Solo Leveling</button></li><li><button type="button" class="work" data-work="climber">Скелелаз</button></li><li><button type="button" class="work" data-work="mob">Mob Psycho 100</button></li><li><button type="button" class="work" data-work="whiteblood">White Blood</button></li><li><button type="button" class="work" data-work="csm">Chainsaw Man</button></li><li><button type="button" class="work" data-work="tracks">Blood on the Tracks</button></li><li><button type="button" class="work" data-work="innocent">Innocent</button></li>
           </ul>
           <p class="note">Колись ще Tower of God і Ranker Who Lives a Second Time.</p>
         </details>
@@ -159,8 +186,9 @@
       <div class="rod"></div>
       <div class="mount"><div class="sheet">
         <h3>Ранобе</h3>
-        <ul class="tags">
-          <li>Martial World</li><li>Відродження відомого на всю Піднебесну злодія</li>
+        <ul class="favs">
+          <li><button type="button" class="work" data-work="martial"><img src="img/works/martial-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Martial World</b><small>Cocooned Cow</small></span></button></li>
+          <li><button type="button" class="work" data-work="thief"><img src="img/works/thief-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Відродження відомого на всю Піднебесну злодія</b><small>Mad Snail</small></span></button></li>
         </ul>
         <p class="note">Подобається, як у них реальність поєднується з грою.</p>
       </div></div>
@@ -179,34 +207,38 @@
           <stop offset="0" stop-color="#1d1a16"/>
           <stop offset="1" stop-color="#1d1a16" stop-opacity="0"/>
         </linearGradient>
-        <linearGradient id="path-fog" x1="560" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient id="path-fog" x1="600" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#fff"/>
           <stop offset="1" stop-color="#000"/>
         </linearGradient>
         <mask id="path-mist" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="170">
           <rect width="1000" height="170" fill="url(#path-fog)"/>
         </mask>
-        <linearGradient id="path-fade" x1="625" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient id="path-fade" x1="714" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#6f6557"/>
-          <stop offset=".7" stop-color="#6f6557"/>
+          <stop offset=".6" stop-color="#6f6557"/>
           <stop offset="1" stop-color="#6f6557" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <!-- mountains are only a backdrop: peaks sit between the stops, not on them, and dissolve into the mist -->
       <g mask="url(#path-mist)">
-        <path fill="url(#path-ridge)" opacity=".1" d="M0 112 L60 82 L110 96 L190 52 L250 84 L300 70 L330 80 L440 48 L500 80 L560 66 L620 82 L700 50 L760 78 L820 62 L940 46 L1000 64 V170 H0Z"/>
+        <path fill="url(#path-ridge)" opacity=".1" d="M0 112 L60 82 L110 96 L190 52 L250 84 L300 70 L330 80 L440 48 L500 80 L540 66 L600 48 L650 80 L700 70 L760 78 L820 62 L940 46 L1000 64 V170 H0Z"/>
         <path fill="url(#path-ridge)" opacity=".16" d="M0 146 L80 120 L150 132 L240 100 L320 126 L410 108 L500 130 L580 104 L680 128 L770 108 L860 126 L960 104 L1000 116 V170 H0Z"/>
       </g>
-      <!-- the road: one ink brush stroke on a single level, then a dashed track into the mist -->
-      <path fill="#1d1a16" d="M116 133 C 150 129.5, 270 129.5, 380 131 S 560 130.5, 630 131.5 C 636 132.5, 636 135.5, 628 135.8 C 520 137, 300 137.2, 180 136.6 S 122 136.2, 116 133 Z"/>
-      <path fill="none" stroke="#1d1a16" stroke-opacity=".35" stroke-width="1" d="M150 139.5 C 270 140.5, 430 140, 590 138.6"/>
-      <path fill="none" stroke="url(#path-fade)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9" vector-effect="non-scaling-stroke" d="M644 133.5 L1000 133.5"/>
+      <!-- the road: one ink brush stroke on a single level up to now, then a dashed track into the fog -->
+      <path fill="#1d1a16" d="M96 133 C 136 129.5, 277 129.5, 406 131 S 618 130.5, 700 131.5 C 707 132.5, 707 135.5, 698 135.8 C 571 137, 312 137.2, 171 136.6 S 103 136.2, 96 133 Z"/>
+      <path fill="none" stroke="#1d1a16" stroke-opacity=".35" stroke-width="1" d="M130 139.5 C 271 140.5, 459 140, 647 138.6"/>
+      <path fill="none" stroke="url(#path-fade)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9" vector-effect="non-scaling-stroke" d="M714 133.5 L1000 133.5"/>
     </svg>
+    <!-- the road runs into a real photo of trees in fog: what comes next is not seen yet -->
+    <img class="path-fog" src="img/path-fog.webp" width="640" height="640" loading="lazy" alt="">
+    <!-- stops are stages of life; the place is only a detail under each -->
     <ol class="path-stops">
-      <li><span class="dot"></span><strong>Дрогобич</strong><span>до 2022</span><span>ліцей</span></li>
-      <li><span class="dot"></span><strong>Львів</strong><span>2022–2026</span><span>Політехніка й перша робота</span></li>
-      <li class="now"><span class="dot"></span><strong>Дрогобич</strong><span>з весни 2026</span><span>я тут</span></li>
-      <li class="later"><span class="dot"></span><strong>?</strong><span>далі</span><span>ще в тумані</span></li>
+      <li><span class="dot"></span><strong>Школа</strong><span class="what">ліцей імені Франка</span><span class="where">Дрогобич · до 2022</span></li>
+      <li><span class="dot"></span><strong>Університет</strong><span class="what">системний аналіз у Політехніці</span><span class="where">Львів · 2022–2026</span></li>
+      <li><span class="dot"></span><strong>Перша робота</strong><span class="what">EPAM, ще з третього курсу</span><span class="where">Львів · з 2024</span></li>
+      <li class="now"><span class="dot"></span><strong>AI-інженер</strong><span class="what">диплом і нова роль в EPAM</span><span class="where">Дрогобич · 2026 · я тут</span></li>
+      <li class="later"><span class="dot"></span><strong>?</strong><span class="what">далі</span><span class="where">ще в тумані</span></li>
     </ol>
   </div>
 </section>
@@ -234,6 +266,78 @@
   <span class="seal seal-sm" aria-hidden="true"><span>А</span><span>Г</span></span>
   <span>Андріан Гиряк · 2026</span>
 </footer>
+
+<!-- one card for every title in «Що я люблю»: about.js fills it from #works. Covers: AniList, Wuxiaworld (ranobe) -->
+<dialog class="work-card" id="work-card" aria-labelledby="wc-title">
+  <div class="rod"></div>
+  <div class="wc-sheet">
+    <button type="button" class="wc-close" aria-label="Закрити">×</button>
+    <img class="wc-cover" width="360" height="540" alt="">
+    <div class="wc-text">
+      <h3 id="wc-title"></h3>
+      <p class="wc-meta"></p>
+      <p class="wc-about"></p>
+    </div>
+  </div>
+  <div class="rod rod-bottom"></div>
+</dialog>
+<script type="application/json" id="works">
+{
+  "kimi": {"t": "Твоє ім'я", "m": "Kimi no Na wa · фільм, 2016 · режисер Макото Сінкай",
+    "d": "Хлопець із Токіо й дівчина з гірського містечка раптом починають прокидатись у тілах одне одного. Вони ніколи не бачились — і шукають одне одного, поки над Японією пролітає комета."},
+  "kotonoha": {"t": "Сад слів", "m": "Kotonoha no Niwa · фільм, 2013 · режисер Макото Сінкай",
+    "d": "П'ятнадцятирічний хлопець, який мріє шити взуття, у дощові ранки прогулює уроки в саду Сіндзюку й щоразу зустрічає там ту саму жінку. Сорок шість хвилин дощу й недомовленого."},
+  "gto": {"t": "GTO", "m": "Great Teacher Onizuka · серіал, 1999–2000 · за мангою Тору Фудзісави",
+    "d": "Двадцятидворічний колишній байкер Онідзука стає вчителем найважчого класу в школі й рятує учнів способами, яких немає в жодному підручнику."},
+  "champloo": {"t": "Samurai Champloo", "m": "серіал, 2004–2005 · режисер Сінітіро Ватанабе",
+    "d": "Двоє зовсім різних мечників і дівчина Фуу мандрують Японією періоду Едо в пошуках «самурая, що пахне соняшниками». Самураї під хіп-хоп: частину музики написав Nujabes."},
+  "eva": {"t": "Євангеліон", "m": "Shinseiki Evangelion · серіал, 1995–1996 · Хідеакі Анно",
+    "d": "Чотирнадцятирічного Сіндзі батько змушує пілотувати гігантського біоробота й битися з Ангелами. Аніме про мехів, яке поступово стає історією про самотність і страх близькості."},
+  "rezero": {"t": "Re:Zero", "m": "Re:Zero kara Hajimeru Isekai Seikatsu · серіал, з 2016 · за ранобе Таппея Наґацукі",
+    "d": "Субару потрапляє в інший світ і після кожної смерті повертається в минуле, пам'ятаючи все, що сталося. Тільки розповісти про це не може нікому."},
+  "naruto": {"t": "Наруто", "m": "Naruto · серіал, 2002–2007 і Shippuden, 2007–2017 · за мангою Масасі Кісімото",
+    "d": "Сирота, якого в селищі ніндзя всі уникають, уперто йде до мрії стати Хокаге — тим, кого визнає все селище."},
+  "bleach": {"t": "Бліч", "m": "Bleach · серіал, 2004–2012 · за мангою Тайто Кубо",
+    "d": "Школяр Ічіґо, який бачить духів, отримує силу синіґамі — жнеця душ — і захищає живих і мертвих від Пустих."},
+  "erased": {"t": "Місто, в якому мене немає", "m": "Boku dake ga Inai Machi · серіал, 2016 · за мангою Кея Санбе",
+    "d": "Сатору відкидає на вісімнадцять років назад, у дитинство, — і він отримує шанс урятувати однокласницю, яку тоді вбили."},
+  "sao": {"t": "SAO", "m": "Sword Art Online · серіал, з 2012 · за ранобе Рекі Кавахари",
+    "d": "Десять тисяч гравців замкнені у VR-грі, де смерть персонажа — це смерть насправді. Вийти можна, лише пройшовши всі сто поверхів."},
+  "flowers": {"t": "The Flowers of Evil", "m": "Aku no Hana · манга, 2009–2014 · Сюдзо Осімі",
+    "d": "Тихий восьмикласник, який читає Бодлера, краде спортивну форму дівчини, в яку закоханий. Однокласниця бачила все — і тепер має над ним владу."},
+  "punpun": {"t": "Goodnight Punpun", "m": "Oyasumi Punpun · манга, 2007–2013 · Ініо Асано",
+    "d": "Дорослішання хлопця від молодших класів до двадцяти з чимось. Сам Пунпун намальований простою пташкою, а все довкола болісно реалістичне."},
+  "blame": {"t": "Blame!", "m": "манга, 1997–2003 · Цутому Ніхей",
+    "d": "Мовчазний Кіріі роками йде крізь нескінченну мегаструктуру, яка сама себе добудовує, і шукає людину з мережевими генами. Слів майже немає — говорить архітектура."},
+  "gantz": {"t": "Gantz", "m": "манга, 2000–2013 · Хіроя Оку",
+    "d": "Людей, які щойно загинули, переносить у кімнату з чорною кулею. Куля видає їм костюми й зброю та посилає полювати на прибульців — за очки."},
+  "vagabond": {"t": "Vagabond", "m": "манга, з 1998, на паузі з 2015 · Такехіко Іноуе",
+    "d": "Мечник Міямото Мусасі — від задираки, що шукає бійки, до людини, яка шукає, що таке сила. Пізні томи намальовані пензлем."},
+  "sunken": {"t": "Sun Ken Rock", "m": "манга, 2006–2016 · Боїті",
+    "d": "Кен їде за дівчиною, в яку закоханий, у Сеул. Вона стає поліцейською, а він зрештою очолює банду."},
+  "ghoul": {"t": "Tokyo Ghoul", "m": "манга, 2011–2014 · Суї Ісіда",
+    "d": "Студент Канекі після пересадки органів від гуля стає напівгулем і мусить жити між людьми й тими, хто ними харчується."},
+  "solo": {"t": "Solo Leveling", "m": "Na Honjaman Level Up · манхва, 2018–2023 · за романом Чхуґона",
+    "d": "Найслабший мисливець на монстрів отримує Систему, яка дозволяє тільки йому прокачуватись, як у грі."},
+  "climber": {"t": "Скелелаз", "m": "Kokou no Hito · манга, 2007–2011 · Сін'іті Сакамото",
+    "d": "Замкнутий старшокласник відкриває для себе скелелазіння — і з кожною стіною йде далі, до найнебезпечніших вершин світу."},
+  "mob": {"t": "Mob Psycho 100", "m": "манга, 2012–2017 · ONE",
+    "d": "Школяр Моб — наймогутніший екстрасенс, але хоче звичайного життя й тримає емоції під кришкою. Коли внутрішній лічильник доходить до 100, стається вибух."},
+  "whiteblood": {"t": "White Blood", "m": "вебтун · Лім Ліна",
+    "d": "Чистокровна вампірка Пак Ха Ян хотіла звичайного життя, але напівкровки перетворили світ на небезпечне місце. Разом із капітаном поліції вона береться їх знищити."},
+  "csm": {"t": "Chainsaw Man", "m": "манга, 2018–2026 · Тацукі Фудзімото",
+    "d": "Денджі по вуха в боргах і полює на демонів разом зі своїм псом-бензопилою, поки сам не зливається з ним. Мріє про звичайні речі: їжу, дах над головою й дівчину."},
+  "tracks": {"t": "Blood on the Tracks", "m": "Chi no Wadachi · манга, 2017–2023 · Сюдзо Осімі",
+    "d": "Тиха історія про хлопця і його матір, чия любов після одного випадку в горах стає задушливою. Той самий автор, що й у The Flowers of Evil."},
+  "innocent": {"t": "Innocent", "m": "манга, 2013–2015 · Сін'іті Сакамото",
+    "d": "Шарль-Анрі Сансон, спадковий кат Парижа XVIII століття, який не хотів убивати. Продовження — Innocent Rouge."},
+  "martial": {"t": "Martial World", "m": "Wu Ji Tian Xia · вебновела · Cocooned Cow",
+    "d": "Юний Лін Мін знаходить загадковий Магічний куб, за який колись бились легенди, і з ним починає шлях до найсильнішого майстра бойових мистецтв."},
+  "thief": {"t": "Відродження відомого на всю Піднебесну злодія", "m": "Rebirth of the Thief Who Roamed the World · вебновела · Mad Snail",
+    "d": "Віртуальна гра Conviction стала частиною справжньої економіки. Злодій Ньє Янь гине — і прокидається собою молодшим, коли все ще попереду, знаючи, що буде далі."}
+}
+</script>
+<script src="about.js" defer></script>
 
 </body>
 </html>

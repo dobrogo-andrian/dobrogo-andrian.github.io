@@ -4,7 +4,7 @@
 
 | Сторінка | Адреса | Для кого | Файли |
 |---|---|---|---|
-| Про мене | `/` | знайомство: посилання з Telegram та Instagram | `index.html`, `about.css` |
+| Про мене | `/` | знайомство: посилання з Telegram та Instagram | `index.html`, `about.css`, `about.js` |
 | Робота | `/work/` | рекрутери й колеги: LinkedIn, резюме | `work/index.html`, `work.css` |
 | Зараз | `/now/` | друзі й ті, хто стежить за прогресом: Біблія, проєкти | `now/index.html`, `now.css`, `now/now.json` |
 
@@ -13,7 +13,7 @@
 - Шляхи між сторінками відносні, тож сайт працює і з кореня домену, і з підтеки.
 - `/now/` малюється з `now/now.json` невеликим скриптом унизу сторінки; без файлу чи з порожніми полями картки пишуть «немає даних». JSON пише `scripts/site_now.py` з приватного репозиторію `self` (зі стану тільки погоджений білий список: Біблія, проєкти, дата), запуск вручну.
 
-Статичні HTML і CSS, без збірки; на `/work/` — кілька рядків JS, що дотягують поточну посаду на часовій лінії до сьогодні, на `/now/` — рендер `now.json`. Шрифти свої, з `fonts/` (cyrillic і latin): Cormorant Garamond, Lora, Manrope та Inter — SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)); іконки — Feather (MIT).
+Статичні HTML і CSS, без збірки; на `/work/` — кілька рядків JS, що дотягують поточну посаду на часовій лінії до сьогодні, на `/now/` — рендер `now.json`, на `/` — картка твору (`about.js`: тексти з `<script id="works">` у сторінці, обкладинка з `img/works/<id>.webp`, мініатюра `<id>-s.webp`; обкладинки — з AniList, ранобе — з Wuxiaworld). Шрифти свої, з `fonts/` (cyrillic і latin): Cormorant Garamond, Lora, Manrope та Inter — SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)); іконки — Feather (MIT).
 
 ## Інструменти — `tools/` (не публікуються, див. `_config.yml`)
 
