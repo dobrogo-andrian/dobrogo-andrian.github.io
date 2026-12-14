@@ -127,9 +127,12 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .path-stops .later .what { color: var(--muted); }
 
 /* who I am + the hanging scroll */
-.who { display: grid; grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: repeat(5, auto) 1fr; gap: 0 56px; align-items: start; }
+.who { display: grid; grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: auto 1fr; gap: 0 56px; align-items: start; }
 .who > h2 { grid-column: 1; }
-.who p { grid-column: 1; margin: 0 0 14px; }
+/* the text is short next to the tall scroll: it sits in the middle of the height under the heading */
+.who-text { grid-column: 1; grid-row: 2; align-self: center; }
+.who p { margin: 0 0 14px; }
+.who-text > p:last-child { margin-bottom: 0; }
 .who .scroll { grid-column: 2; grid-row: 1 / -1; }
 
 .scroll { position: relative; margin: 0; padding-top: 30px; }
@@ -302,7 +305,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops .later { padding-bottom: 0; }
   .path-stops strong { font-size: 21px; }
   .who { grid-template-columns: 1fr; }
-  .who .scroll { grid-column: 1; grid-row: auto; width: 170px; margin: 14px auto 0; }
+  .who .scroll { grid-column: 1; grid-row: auto; width: 170px; margin: 28px auto 0; }
   .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .shot { padding: 4px; }
   .shot img { aspect-ratio: 2 / 3; }
