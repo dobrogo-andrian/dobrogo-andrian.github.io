@@ -305,7 +305,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops .later { padding-bottom: 0; }
   .path-stops strong { font-size: 21px; }
   .who { grid-template-columns: 1fr; }
-  .who .scroll { grid-column: 1; grid-row: auto; width: 170px; margin: 28px auto 0; }
+  .who .scroll { grid-column: 1; grid-row: auto; width: 230px; margin: 28px auto 0; }
   .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .shot { padding: 4px; }
   .shot img { aspect-ratio: 2 / 3; }
