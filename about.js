@@ -6,6 +6,8 @@
   if (!dlg || !src || typeof dlg.showModal !== 'function') return;
   let works;
   try { works = JSON.parse(src.textContent); } catch (e) { return; }
+  // covers carry the same ?v= as this script, so a new cover is never hidden behind a cached old one
+  const ver = (document.currentScript && document.currentScript.src.split('?')[1]) || '';
   const cover = dlg.querySelector('.wc-cover');
   const title = dlg.querySelector('#wc-title');
   const meta = dlg.querySelector('.wc-meta');
@@ -18,7 +20,7 @@
     const w = works[id];
     if (!w) return;
     cover.removeAttribute('src');  // no flash of the previous cover
-    cover.src = 'img/works/' + id + '.webp';
+    cover.src = 'img/works/' + id + '.webp' + (ver ? '?' + ver : '');
     cover.alt = 'Обкладинка: ' + w.t;
     title.textContent = w.t;
     meta.textContent = w.m;
