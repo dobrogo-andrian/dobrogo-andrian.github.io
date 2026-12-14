@@ -183,7 +183,6 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   transition: border-color .15s;
 }
 .joy summary:hover b::after { border-color: var(--cinnabar); }
-.joy-note { display: block; margin-top: 4px; font-style: italic; color: var(--muted); }
 .joy[open] summary b::after { border-color: var(--cinnabar); background: linear-gradient(var(--cinnabar-2), var(--cinnabar-2)) center / 9px 1.5px no-repeat; }
 .joy[open] summary svg { color: var(--cinnabar); transform: rotate(calc(var(--r, 0deg) + 30deg)); }
 .joy summary > span { font-size: 16px; line-height: 1.5; }
