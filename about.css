@@ -108,16 +108,6 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 /* the path: stages of life on one level, so height means nothing; time runs left to right */
 .path { position: relative; --map: clamp(96px, 17vw, 170px); padding-top: calc(var(--map) * .78 - 11px); }
 .path-bg { position: absolute; left: 0; top: 0; width: 100%; height: var(--map); }
-/* the road runs into a real photo of trees in fog, printed like ink on the paper */
-.path-fog {
-  position: absolute; right: 0; top: 0; width: 30%; height: calc(var(--map) * .86); object-fit: cover; object-position: 50% 30%;
-  /* fog pushed to paper white, only the branches stay — faint, like the ridges beside it */
-  mix-blend-mode: multiply; opacity: .4; filter: grayscale(1) contrast(1.8) brightness(1.45) sepia(.25); pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 40%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 40%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
-  mask-composite: intersect;
-}
 .path-stops { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; }
 .path-stops li { min-width: 0; padding: 0 4px; }
 .path-stops .dot { position: relative; display: block; width: 22px; height: 22px; margin: 0 auto 8px; }
@@ -239,7 +229,9 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .more summary:hover span { border-color: var(--cinnabar); }
 .more summary:focus-visible { outline: none; }
 .more summary:focus-visible span { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
-.more[open] summary { display: none; }
+/* open, the same pill turns into "згорнути" so the list folds back the way it opened */
+.more .more-close, .more[open] .more-open { display: none; }
+.more[open] .more-close { display: inline; }
 .more .tags { margin-top: 6px; }
 .note { margin: 12px 0 0; font-size: 14px; font-style: italic; line-height: 1.5; color: var(--muted); }
 .also { margin: 22px 0 0; text-align: center; font-style: italic; }
@@ -314,11 +306,8 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops li::before { content: ""; position: absolute; left: 10px; top: 24px; bottom: 0; width: 2.5px; border-radius: 2px; background: var(--ink); }
   .path-stops .now::before { width: 0; border-left: 2.5px dotted var(--muted); background: none; }
   .path-stops .later::before { content: none; }
-  .path-stops .later { padding-bottom: 0; min-height: 120px; }
+  .path-stops .later { padding-bottom: 0; }
   .path-stops strong { font-size: 21px; }
-  .path-fog { top: auto; bottom: -24px; width: 70%; height: 180px; opacity: .55; filter: grayscale(1) contrast(1.15);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 45%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 45%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent); }
   .who { grid-template-columns: 1fr; }
   .who .scroll { grid-column: 1; grid-row: auto; width: 170px; margin: 14px auto 0; }
   .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
