@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/lora-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lora-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shell.css">
-<link rel="stylesheet" href="about.css?v=2026-12-14c">
+<link rel="stylesheet" href="about.css?v=2026-12-14d">
 </head>
 <body>
 
@@ -185,12 +185,16 @@
     <article class="love">
       <div class="rod"></div>
       <div class="mount"><div class="sheet">
-        <h3>Ранобе</h3>
+        <h3>Книги</h3>
         <ul class="favs">
-          <li><button type="button" class="work" data-work="martial"><img src="img/works/martial-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Martial World</b><small>Cocooned Cow</small></span></button></li>
-          <li><button type="button" class="work" data-work="thief"><img src="img/works/thief-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Відродження відомого на всю Піднебесну злодія</b><small>Mad Snail</small></span></button></li>
+          <li><button type="button" class="work" data-work="bible"><img src="img/works/bible-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Біблія</b><small>Переклад нового світу</small></span></button></li>
+          <li><button type="button" class="work" data-work="rings"><img src="img/works/rings-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Книга п'яти кілець</b><small>Міямото Мусасі · 1645</small></span></button></li>
+          <li><button type="button" class="work" data-work="jung"><img src="img/works/jung-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Архетипи і колективне несвідоме</b><small>Карл Густав Юнґ · 1933–1955</small></span></button></li>
+          <li><button type="button" class="work" data-work="eros"><img src="img/works/eros-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Ерос і Психея</b><small>Володимир Єрмоленко · 2023</small></span></button></li>
+          <li><button type="button" class="work" data-work="martial"><img src="img/works/martial-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Martial World</b><small>Cocooned Cow · ранобе</small></span></button></li>
+          <li><button type="button" class="work" data-work="thief"><img src="img/works/thief-s.webp" width="96" height="144" loading="lazy" alt=""><span><b>Відродження відомого на всю Піднебесну злодія</b><small>Mad Snail · ранобе</small></span></button></li>
         </ul>
-        <p class="note">Подобається, як у них реальність поєднується з грою.</p>
+        <p class="note">Ранобе — за те, як у них реальність поєднується з грою.</p>
       </div></div>
       <div class="rod rod-bottom"></div>
     </article>
@@ -265,7 +269,7 @@
   <span>Андріан Гиряк · 2026</span>
 </footer>
 
-<!-- one card for every title in «Що я люблю»: about.js fills it from #works. Covers: AniList, MangaDex (Blame!, Punpun), Wuxiaworld (ranobe) -->
+<!-- one card for every title in «Що я люблю»: about.js fills it from #works. Covers: AniList, MangaDex (Blame!, Punpun), Wuxiaworld (ranobe), publishers (books), Wikimedia Commons (Musashi) -->
 <dialog class="work-card" id="work-card" aria-labelledby="wc-title">
   <div class="rod"></div>
   <div class="wc-sheet">
@@ -329,13 +333,21 @@
     "d": "Тиха історія про хлопця і його матір, чия любов після одного випадку в горах стає задушливою. Той самий автор, що й у The Flowers of Evil."},
   "innocent": {"t": "Innocent", "m": "манга, 2013–2015 · Сін'іті Сакамото",
     "d": "Шарль-Анрі Сансон, спадковий кат Парижа XVIII століття, який не хотів убивати. Продовження — Innocent Rouge."},
+  "bible": {"t": "Біблія", "m": "Переклад нового світу · українською",
+    "d": "Читаю по порядку, книга за книгою. Скільки вже прочитано — на сторінці «Зараз»."},
+  "rings": {"t": "Книга п'яти кілець", "m": "Gorin no Sho · трактат, 1645 · Міямото Мусасі",
+    "d": "Мечник, який, за його ж словами, виграв понад шістдесят поєдинків, наприкінці життя записав свій шлях у п'яти сувоях: Земля, Вода, Вогонь, Вітер і Порожнеча. Про меч, а насправді — про стратегію в усьому. На картинці — його автопортрет."},
+  "jung": {"t": "Архетипи і колективне несвідоме", "m": "Die Archetypen und das kollektive Unbewusste · статті 1933–1955 · Карл Густав Юнґ",
+    "d": "Юнґ про шар несвідомого, спільний для всіх людей: він проступає тими самими образами — Мати, Тінь, Аніма, Мудрий старий — у снах, міфах і казках."},
+  "eros": {"t": "Ерос і Психея", "m": "Кохання і культура в Європі · 2023 · Володимир Єрмоленко",
+    "d": "Цикл лекцій про те, як європейська література говорила про кохання, і де в цій розмові Марко Вовчок, Леся Українка, Винниченко й Косач. Задуманий як лекції, а читається як роман."},
   "martial": {"t": "Martial World", "m": "Wu Ji Tian Xia · вебновела · Cocooned Cow",
     "d": "Юний Лін Мін знаходить загадковий Магічний куб, за який колись бились легенди, і з ним починає шлях до найсильнішого майстра бойових мистецтв."},
   "thief": {"t": "Відродження відомого на всю Піднебесну злодія", "m": "Rebirth of the Thief Who Roamed the World · вебновела · Mad Snail",
     "d": "Віртуальна гра Conviction стала частиною справжньої економіки. Злодій Ньє Янь гине — і прокидається собою молодшим, коли все ще попереду, знаючи, що буде далі."}
 }
 </script>
-<script src="about.js?v=2026-12-14c" defer></script>
+<script src="about.js?v=2026-12-14d" defer></script>
 
 </body>
 </html>
