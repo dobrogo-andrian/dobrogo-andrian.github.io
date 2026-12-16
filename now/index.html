@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Андріан Гиряк — Зараз</title>
-<meta name="description" content="Що в мене зараз: скільки книг Біблії я вже прочитав і над якими проєктами працюю. Сторінка оновлюється з моїх даних.">
+<meta name="description" content="Що в мене зараз: скільки книг Біблії я вже прочитав, над якими проєктами працюю, як влаштована моя система про життя і мій диплом Comment Lab. Сторінка оновлюється з моїх даних.">
 <meta name="theme-color" content="#111318">
 <link rel="canonical" href="https://dobrogo-andrian.github.io/now/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -12,14 +12,14 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://dobrogo-andrian.github.io/now/">
 <meta property="og:title" content="Андріан Гиряк — що в мене зараз">
-<meta property="og:description" content="Скільки книг Біблії я вже прочитав і над якими проєктами працюю.">
+<meta property="og:description" content="Скільки книг Біблії я вже прочитав, над якими проєктами працюю і як вони виглядають зсередини.">
 <meta property="og:image" content="https://dobrogo-andrian.github.io/img/og-now.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/inter-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shell.css">
-<link rel="stylesheet" href="../now.css">
+<link rel="stylesheet" href="../now.css?v=2026-12-16b">
 </head>
 <body>
 
@@ -41,6 +41,128 @@
 
 <!-- Filled from now.json by the script at the end; without it every card says «немає даних». -->
 <div class="cards">
+  <section class="card projects" aria-labelledby="proj-h">
+    <h2 id="proj-h">Проєкти</h2>
+    <div id="proj-body"></div>
+  </section>
+</div>
+
+<!-- Project showcases. Screenshots are static files in img/now/; sums and hours on them are blurred. -->
+<section class="show" aria-labelledby="sys-h">
+  <div class="show-head">
+    <p class="kicker">Проєкт · працює щодня</p>
+    <h2 id="sys-h">Система про моє життя</h2>
+    <p class="lede">Банк, телефон, комп'ютер, GitHub і календар щодня збираються в одне місце. Поруч — документ про мене й AI-агент, який з усім цим працює. Я бачу, де я відносно своїх цілей, і нічого не рахую вручну.</p>
+  </div>
+
+  <div class="sys-top">
+    <ol class="flow" aria-label="Як це працює">
+      <li>
+        <p class="flow-h">Звідки дані</p>
+        <ul class="chips"><li>Monobank</li><li>екранний час телефона</li><li>час за комп'ютером</li><li>коміти на GitHub</li><li>Google Календар</li><li>мої записи</li></ul>
+      </li>
+      <li>
+        <p class="flow-h">Хто рахує</p>
+        <ul class="chips"><li>Python-скрипти, щодня</li><li>AI-агент Claude Code</li></ul>
+      </li>
+      <li>
+        <p class="flow-h">Де я це бачу</p>
+        <ul class="chips"><li>дошка «Мій стан»</li><li>шпалери робочого стола</li><li class="is-here">ця сторінка</li></ul>
+      </li>
+    </ol>
+
+    <figure class="devices">
+      <div class="devices-stage">
+        <a class="monitor zoom" href="../img/now/system-desktop.webp">
+          <img src="../img/now/system-desktop.webp" width="1261" height="708" loading="lazy" decoding="async"
+               alt="Дошка «Мій стан» на комп'ютері, вкладка «Гроші»: надходження й витрати за весь час і витрати за категоріями; суми розмито">
+        </a>
+        <a class="phone zoom" href="../img/now/system-phone.webp">
+          <img src="../img/now/system-phone.webp" width="391" height="838" loading="lazy" decoding="async"
+               alt="Дошка «Мій стан» на телефоні: вкладка «Здоров'я й час» за грудень, години розмито">
+        </a>
+      </div>
+      <figcaption>Дошка «Мій стан»: на комп'ютері — гроші, у телефоні — здоров'я й час за місяць. Оновлюється сама щодня.</figcaption>
+    </figure>
+  </div>
+
+  <div class="shots">
+    <figure>
+      <a class="zoom" href="../img/now/system-money.webp"><img src="../img/now/system-money.webp" width="1223" height="289" loading="lazy" decoding="async"
+        alt="Лінії надходжень, витрат і відкладеного по місяцях з жовтня 2024 до грудня 2026; суми розмито"></a>
+      <figcaption>Надходження, витрати й відкладене по місяцях за два роки — прямо з виписки банку.</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="../img/now/system-categories.webp"><img src="../img/now/system-categories.webp" width="1223" height="476" loading="lazy" decoding="async"
+        alt="Витрати за категоріями по місяцях за два роки, середнє за 3 місяці: окрема лінія на категорію, суми розмито"></a>
+      <figcaption>Витрати за категоріями за два роки, середнє за 3 місяці: у кожної своя лінія, натиск відкриває всі покупки в ній.</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="../img/now/system-shares.webp"><img src="../img/now/system-shares.webp" width="1223" height="622" loading="lazy" decoding="async"
+        alt="Дві кругові діаграми часток категорій за рік: разом і в середньому на місяць із залишком; суми й відсотки розмито"></a>
+      <figcaption>Частка категорій за рік: разом і в середньому на місяць, разом із тим, що залишається.</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="../img/now/system-days.webp"><img src="../img/now/system-days.webp" width="1223" height="670" loading="lazy" decoding="async"
+        alt="Грудень по днях: ніч без телефона, екранний час, проєкти, ігри й настрій; години розмито"></a>
+      <figcaption>Грудень по днях: ніч без телефона, екран, проєкти, ігри й настрій. Пунктир — план, ліміт чи середнє.</figcaption>
+    </figure>
+  </div>
+  <p class="note">Суми й години на знімках приховані навмисно.</p>
+</section>
+
+<section class="show" aria-labelledby="cl-h">
+  <div class="show-head">
+    <p class="kicker">Диплом · 2026</p>
+    <h2 id="cl-h">Comment Lab</h2>
+    <p class="lede">Система, яка збирає коментарі з Instagram, визначає мову й тональність кожного і показує аналітику по сторінці: що пишуть, якими мовами і як змінюється настрій від посту до посту.</p>
+    <ul class="stack" aria-label="Технології"><li>Flask</li><li>Selenium</li><li>SQL Server</li><li>XLM-RoBERTa + LoRA</li><li>SVG на чистому JS</li></ul>
+  </div>
+
+  <div class="cl-top">
+    <ul class="stats">
+      <li><b class="num">33 075</b><span>коментарів зібрано в базу</span></li>
+      <li><b class="num">59 184</b><span>приклади в датасеті для дообучення</span></li>
+      <li><b class="num">79,7%</b><span>точність тональності; без дообучення — 70,0%</span></li>
+      <li><b class="num">155</b><span>автотестів</span></li>
+    </ul>
+
+    <figure class="f1">
+      <p class="f1-h">F1 по класах, до і після дообучення</p>
+      <dl class="f1-rows">
+        <div style="--a: 77.7; --b: 85.1"><dt>Позитивні</dt><dd><span class="bar"><i class="was"></i><i class="now"></i></span><span class="num">77,7 → <b>85,1</b></span></dd></div>
+        <div style="--a: 58.3; --b: 72.4"><dt>Нейтральні</dt><dd><span class="bar"><i class="was"></i><i class="now"></i></span><span class="num">58,3 → <b>72,4</b></span></dd></div>
+        <div style="--a: 72.5; --b: 81.6"><dt>Негативні</dt><dd><span class="bar"><i class="was"></i><i class="now"></i></span><span class="num">72,5 → <b>81,6</b></span></dd></div>
+      </dl>
+      <figcaption><span class="key was"></span>базова модель <span class="key now"></span>після дообучення · на 5 919 тестових коментарях</figcaption>
+    </figure>
+  </div>
+
+  <div class="shots">
+    <figure>
+      <a class="zoom" href="../img/now/cl-overview.webp"><img src="../img/now/cl-overview.webp" width="1504" height="634" loading="lazy" decoding="async"
+        alt="Зведення по сторінці: 15 563 коментарі, 63 пости, частка позитивних, таблиці мов і тональності"></a>
+      <figcaption>Зведення по одній сторінці: 15 563 коментарі під 63 постами.</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="../img/now/cl-languages.webp"><img src="../img/now/cl-languages.webp" width="1504" height="488" loading="lazy" decoding="async"
+        alt="Стовпчики: кількість коментарів за мовами і тональність у кожній мові"></a>
+      <figcaption>Скільки коментарів кожною мовою і яка в них тональність.</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="../img/now/cl-posts.webp"><img src="../img/now/cl-posts.webp" width="1504" height="772" loading="lazy" decoding="async"
+        alt="Тональність по кожному з 63 постів: стовпці з кількістю коментарів і лінії часток"></a>
+      <figcaption>Тональність по кожному посту: стовпці — кількість коментарів, лінії — частки.</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="../img/now/cl-trends.webp"><img src="../img/now/cl-trends.webp" width="1504" height="542" loading="lazy" decoding="async"
+        alt="Лінії: частка позитивних коментарів від посту до посту, загалом і за мовами"></a>
+      <figcaption>Як частка позитивних коментарів змінюється від посту до посту.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="tail">
   <section class="card bible" aria-labelledby="bible-h">
     <div class="bible-head">
       <div>
@@ -52,11 +174,12 @@
     <div id="bible-body"></div>
   </section>
 
-  <section class="card projects" aria-labelledby="proj-h">
-    <h2 id="proj-h">Проєкти</h2>
-    <div id="proj-body"></div>
-  </section>
 </div>
+
+<dialog class="lb" id="lb" aria-label="Знімок">
+  <img alt="">
+  <button type="button" class="lb-x" aria-label="Закрити">×</button>
+</dialog>
 
 <div class="end">
   <!-- Icon: Feather (MIT) -->
@@ -151,6 +274,24 @@
     .then(r => r.ok ? r.json() : null)
     .catch(() => null)
     .then(d => { d = d && typeof d === 'object' ? d : {}; updated(d.updated); bible(d.bible); projects(d.projects); });
+})();
+
+// Screenshots open full size in a dialog; without JS (or <dialog>) the link opens the image itself.
+(() => {
+  const lb = document.getElementById('lb');
+  if (!lb || typeof lb.showModal !== 'function') return;
+  const img = lb.querySelector('img');
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a.zoom');
+    if (!a) return;
+    e.preventDefault();
+    const small = a.querySelector('img');
+    img.src = a.href;
+    img.alt = small ? small.alt : '';
+    lb.showModal();
+  });
+  lb.addEventListener('click', e => { if (e.target !== img) lb.close(); });
+  lb.addEventListener('close', () => { img.removeAttribute('src'); });
 })();
 </script>
 
