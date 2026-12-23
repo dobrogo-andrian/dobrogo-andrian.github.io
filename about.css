@@ -199,7 +199,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
    Each one opens on tap (details); the open one turns cinnabar and its plus becomes a minus. */
 /* two columns as wide as the widest item, pushed to both edges, so the group sits centred under the heading line */
 .joys ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 364px)); justify-content: space-between; gap: 28px 44px; align-items: start; }
-.wrap > .joys { padding-bottom: 40px; }
+.wrap > .joys { padding-bottom: 24px; }  /* the gap under the closing line equals the gaps between the rows */
 .wrap > .joys > h2 { margin-bottom: 32px; }
 /* the tap area is one size for all four: the widest of them («живе спілкування»), not the whole column */
 .joy summary { width: 364px; max-width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; align-items: start; list-style: none; cursor: pointer; border-radius: 4px; }
@@ -395,7 +395,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .shot figcaption { left: 10px; bottom: 10px; max-width: calc(100% - 20px); font-size: 13px; }
   .shot .cap-long { display: none; }  /* half-width cell: «Кам'янець-Подільський» would wrap over the photo */
   .joys ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .wrap > .joys { padding-bottom: 32px; }
+  .wrap > .joys { padding-bottom: 20px; }
   .wrap > .joys > h2 { margin-bottom: 24px; }
   .joy summary { width: 338px; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
   .joy summary svg { width: 48px; height: 48px; }
