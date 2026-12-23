@@ -296,10 +296,12 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .favs img { display: block; width: 40px; height: 60px; object-fit: cover; box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(40, 28, 16, .18); }
 .favs b { display: block; font: 600 19px/1.15 var(--serif-display); color: var(--ink); }
 .favs small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted); }
-/* three in a row: the left scroll (anime) mirrors the right one (books), where the third title takes five lines.
-   111px is the height of that row; the fourth title misses the column by half a pixel, so it is kept on one line */
+/* three in a row: the left scroll (anime) mirrors the right one (books), where the third row is the tall one.
+   .long keeps its title on two lines (smaller, and it may reach towards the arrow); 84.2px is the height of that row.
+   The fourth anime title misses the column by half a pixel, so it is kept on one line */
 @media (min-width: 1010px) {
-  .loves-grid > :first-child li:nth-child(3) > .work { min-height: 111px; }
+  .favs .long { margin-right: -8px; font-size: 17px; }
+  .loves-grid > :first-child li:nth-child(3) > .work { min-height: 84.2px; }
   .loves-grid > :first-child li:nth-child(4) b { white-space: nowrap; }
 }
 .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
