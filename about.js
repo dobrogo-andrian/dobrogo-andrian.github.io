@@ -12,6 +12,7 @@
   const title = dlg.querySelector('#wc-title');
   const meta = dlg.querySelector('.wc-meta');
   const about = dlg.querySelector('.wc-about');
+  const verses = dlg.querySelectorAll('.wc-verse');  // optional "v": a verse before the text and the reply after it
 
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest && ev.target.closest('[data-work]');
@@ -25,6 +26,8 @@
     title.textContent = w.t;
     meta.textContent = w.m;
     about.textContent = w.d;
+    verses.forEach((p, i) => { p.textContent = (w.v && w.v[i]) || ''; p.hidden = !p.textContent; });
+    dlg.classList.toggle('has-verse', !!w.v);
     dlg.showModal();
   });
 

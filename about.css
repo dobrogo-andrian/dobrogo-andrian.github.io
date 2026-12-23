@@ -326,6 +326,10 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .wc-text h3 { margin: 0 40px 6px 0; font-size: 30px; }
 .wc-meta { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .wc-about { margin: 0; font-size: 17px; line-height: 1.6; }
+/* a verse and the reply to it: one stands on the left, the other answers from the right */
+.wc-verse { margin: 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--cinnabar); font: 600 21px/1.3 var(--serif-display); color: var(--ink); white-space: pre-line; }
+.wc-first { margin-bottom: 14px; }
+.wc-reply { margin-top: 14px; padding: 2px 14px 2px 0; border: solid var(--cinnabar); border-width: 0 2px 0 0; text-align: right; }
 .wc-close {
   position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; border-radius: 50%;
   background: none; color: var(--ink); font: 400 30px/1 var(--serif); cursor: pointer;
@@ -414,6 +418,13 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .wc-text h3 { margin-right: 0; font-size: 27px; text-align: center; }
   .wc-meta { text-align: center; }
   .wc-about { font-size: 16px; }
+  /* a card with a verse: the cover stands beside the title, so the reply at the end is seen without scrolling */
+  .has-verse .wc-sheet { display: block; }
+  .has-verse .wc-cover { float: left; width: 84px; margin: 0 14px 16px 0; }
+  .has-verse .wc-text h3 { margin-right: 40px; text-align: left; }
+  .has-verse .wc-meta { text-align: left; }
+  .wc-verse { font-size: 19px; }
+  .wc-first { clear: both; }
   .write-lede { margin-bottom: 22px; }
   .loves-grid { gap: 20px; }
   .love h3 { font-size: 24px; margin-bottom: 8px; }
