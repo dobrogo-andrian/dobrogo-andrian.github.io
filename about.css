@@ -196,6 +196,21 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .joy[open] summary b::after { border-color: var(--cinnabar); background: linear-gradient(var(--cinnabar-2), var(--cinnabar-2)) center / 9px 1.5px no-repeat; }
 .joy[open] summary svg { color: var(--cinnabar); }
 .joy[open] .ring { transform: rotate(calc(var(--r, 0deg) + 30deg)); }
+/* two people: they roll apart, the red they share is gone, then they meet closer than before and it grows.
+   The red is circle A cut by circle B: B carries the cut, so .pair-red moves twice as far to stay with A. */
+.joy .pair-a, .joy .pair-b, .joy .pair-red, .joy .pair-a path, .joy .pair-b path { transition: transform .3s; }
+.joy .pair-a path { transform-origin: 62px 100px; }
+.joy .pair-b path { transform-origin: 138px 100px; }
+.joy[open] .pair-a { transform: translateX(10px); animation: pair-a .8s ease-in-out; }
+.joy[open] .pair-b { transform: translateX(-10px); animation: pair-b .8s ease-in-out; }
+.joy[open] .pair-red { transform: translateX(20px); animation: pair-red .8s ease-in-out; }
+.joy[open] .pair-a path { transform: rotate(30deg); animation: roll-a .8s ease-in-out; }
+.joy[open] .pair-b path { transform: rotate(30deg); animation: roll-b .8s ease-in-out; }
+@keyframes pair-a { 0% { transform: none; } 45% { transform: translateX(-26px); } }
+@keyframes pair-b { 0% { transform: none; } 45% { transform: translateX(26px); } }
+@keyframes pair-red { 0% { transform: none; } 45% { transform: translateX(-52px); } }
+@keyframes roll-a { 0% { transform: none; } 45% { transform: rotate(-40deg); } }
+@keyframes roll-b { 0% { transform: none; } 45% { transform: rotate(100deg); } }
 .joy summary > span { font-size: 16px; line-height: 1.5; }
 .joy-more { margin: 12px 0 4px 80px; }
 /* the coffee photo and the track list open to one size: --joy-h is the height of five tracks */
@@ -356,5 +371,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 }
 @media (prefers-reduced-motion: reduce) {
   .path-stops .now .dot::after { animation: none; opacity: .4; transform: scale(1.6); }
+  .joy[open] :is(.pair-a, .pair-b, .pair-red, .pair-a path, .pair-b path) { animation: none; }
+  .joy :is(.pair-a, .pair-b, .pair-red, .pair-a path, .pair-b path) { transition: none; }
   .btn, .joy summary svg, .joy .ring, .joy summary b::after, .favs .work, .tags .work { transition: none; }
 }
