@@ -127,15 +127,14 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .path-stops .later .what { color: var(--muted); }
 .path-stops .wish { margin-top: 0; font-style: italic; }
 
-/* who I am: the portrait on its scroll with notes on both sides, and under it the one sentence that matters most.
-   Both sides have one height and three equal rows, so the notes on the left and on the right stay level. */
+/* who I am: the portrait on its scroll with notes on both sides; whom I look for is written on the scroll itself */
 .who { display: grid; grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1fr); column-gap: 14px; align-items: center;
-  grid-template-areas: "head head head" "nums scroll vals" "seek seek seek"; }
+  grid-template-areas: "head head head" "nums scroll vals"; }
 .who > h2 { grid-area: head; }
 .who > .scroll { grid-area: scroll; }
 .who-body { grid-area: nums; }
 .who-vals { grid-area: vals; }
-.who-nums, .who-vals { --row: 107px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, var(--row)); align-items: center; }
+.who-nums, .who-vals { --row: 107px; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: minmax(var(--row), auto); align-items: center; }
 .who-nums { text-align: right; }
 .who li { position: relative; }
 .who-nums li { padding-right: 62px; white-space: nowrap; }
@@ -149,23 +148,12 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .who-vals li::after { left: 4px; }
 .who-nums b { font: 600 54px/1 var(--serif-display); color: var(--ink); font-variant-numeric: lining-nums; }
 .who-nums span { margin-left: 7px; font-size: 17px; color: var(--muted); }
-.who-vals { grid-template-rows: repeat(3, minmax(var(--row), auto)); }  /* a long open note makes its own row taller */
-.who-vals b { display: flex; align-items: center; gap: 8px; font: 600 25px/1.15 var(--serif-display); color: var(--ink); transition: color .2s; }
+.who-vals b { display: block; font: 600 25px/1.15 var(--serif-display); color: var(--ink); }
 .who-vals span { display: block; margin-top: 3px; font-size: 16px; line-height: 1.4; text-wrap: pretty; }
-.who-vals summary { list-style: none; cursor: pointer; border-radius: 4px; }
-.who-vals summary::-webkit-details-marker { display: none; }
-.who-vals summary:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 4px; }
-.who-vals summary:hover b, .who-vals [open] b { color: var(--cinnabar-2); }
-.who-vals .more { display: none; }
-.who-vals [open] .more { display: inline; animation: more .3s ease-out; }
-@keyframes more { from { opacity: 0; } }
-.who-seek { grid-area: seek; max-width: 17em; margin: 36px auto 0; text-align: center; font: 600 34px/1.22 var(--serif-display); color: var(--ink); text-wrap: balance; }
-.who-seek em { font-style: normal; white-space: nowrap; color: var(--cinnabar); }
 @media (min-width: 721px) and (max-width: 900px) {  /* narrow sides: shorter lines, smaller words */
   .who-nums li { padding-right: 38px; }
   .who-vals li { padding-left: 38px; }
   .who li::before { width: 18px; }
-  .who-vals summary { padding: 8px 0; }
   .who-vals b { font-size: 23px; }
   .who-vals span { font-size: 15px; }
 }
@@ -187,6 +175,9 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   box-shadow: 0 10px 24px rgba(40, 28, 16, .22);
 }
 .scroll img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; outline: 1px solid rgba(180, 154, 98, .55); outline-offset: 3px; }
+/* the inscription: a strip of paper mounted under the portrait */
+.scroll figcaption { margin: 16px -3px 0; padding: 9px 6px 12px; background: var(--parchment); text-align: center; font: 600 20px/1.05 var(--serif-display); color: var(--ink); }
+.scroll figcaption em { display: block; font-style: normal; font-size: 30px; white-space: nowrap; color: var(--cinnabar); }
 
 /* photos: real life in daylight, prints on parchment; only me in them, nobody else's face */
 .shots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -223,15 +214,15 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .joy .hole { fill: var(--paper); stroke: none; }
 .joy summary b { display: inline-flex; align-items: center; gap: 10px; padding-top: 6px; font: 600 23px/1.2 var(--serif-display); color: var(--ink); }
 /* plus in a small ring after the word: says "there is more here" */
-.joy summary b::after, .who-vals b::after {
+.joy summary b::after {
   content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%;
   border: 1px solid var(--line); background:
     linear-gradient(var(--cinnabar-2), var(--cinnabar-2)) center / 9px 1.5px no-repeat,
     linear-gradient(var(--cinnabar-2), var(--cinnabar-2)) center / 1.5px 9px no-repeat;
   transition: border-color .15s;
 }
-.joy summary:hover b::after, .who-vals summary:hover b::after { border-color: var(--cinnabar); }
-.joy[open] summary b::after, .who-vals [open] b::after { border-color: var(--cinnabar); background: linear-gradient(var(--cinnabar-2), var(--cinnabar-2)) center / 9px 1.5px no-repeat; }
+.joy summary:hover b::after { border-color: var(--cinnabar); }
+.joy[open] summary b::after { border-color: var(--cinnabar); background: linear-gradient(var(--cinnabar-2), var(--cinnabar-2)) center / 9px 1.5px no-repeat; }
 .joy[open] summary svg { color: var(--cinnabar); }
 .joy[open] .ring { transform: rotate(calc(var(--r, 0deg) + 30deg)); }
 /* two people: they roll apart, the red they share is gone, then they meet closer than before and it grows.
@@ -402,17 +393,17 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops .later::before { content: none; }
   .path-stops .later { padding-bottom: 0; }
   .path-stops strong { font-size: 21px; }
-  /* the photos stand right above, so the numbers and the sentence go first, then the portrait with its notes under it */
-  .who { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nums" "seek" "scroll" "vals"; }
+  /* the photos stand right above, so the numbers go first, then the portrait with its notes under it */
+  .who { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nums" "scroll" "vals"; }
   .who > .scroll { width: 230px; margin: 0 auto; }
+  .scroll figcaption em { font-size: 27px; }
   .who li::before { content: none; }
-  .who-nums { display: flex; justify-content: space-between; gap: 12px; text-align: left; }
+  .who-nums { display: flex; gap: 32px; margin-bottom: 14px; text-align: left; }
   .who-nums li { padding: 0; }
   .who-nums li::after { content: none; }
   .who-nums b { font-size: 44px; }
   .who-nums span { margin-left: 5px; font-size: 16px; }
-  .who-seek { max-width: none; margin: 18px 0 20px; text-align: left; font-size: clamp(25px, 7.7vw, 30px); line-height: 1.18; }
-  .who-vals { grid-template-rows: none; gap: 12px; margin-top: 28px; }
+  .who-vals { grid-auto-rows: auto; gap: 14px; margin-top: 28px; }
   .who-vals li { padding-left: 20px; }
   .who-vals li::after { left: 0; top: 14px; }
   .who-vals b { font-size: 22px; }
@@ -455,6 +446,5 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops .now .dot::after { animation: none; opacity: .4; transform: scale(1.6); }
   .joy[open] :is(.pair-a, .pair-b, .pair-red, .pair-a path, .pair-b path) { animation: none; }
   .joy :is(.pair-a, .pair-b, .pair-red, .pair-a path, .pair-b path) { transition: none; }
-  .who-vals [open] .more { animation: none; }
-  .btn, .joy summary svg, .joy .ring, .joy summary b::after, .who-vals b, .who-vals b::after, .favs .work, .tags .work { transition: none; }
+  .btn, .joy summary svg, .joy .ring, .joy summary b::after, .favs .work, .tags .work { transition: none; }
 }
