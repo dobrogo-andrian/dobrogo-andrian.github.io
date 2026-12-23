@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/lora-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lora-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shell.css">
-<link rel="stylesheet" href="about.css?v=2026-12-23u">
+<link rel="stylesheet" href="about.css?v=2026-12-23v">
 </head>
 <body>
 
@@ -89,26 +89,28 @@
 
 <section class="who" aria-labelledby="who-h">
   <h2 id="who-h">Про мене</h2>
-  <!-- the portrait with notes around it: the outside on the left, what matters to me on the right; the scroll itself says whom I look for -->
+  <!-- the portrait with notes around it: the outside on the left, what matters to me on the right -->
   <div class="who-body">
     <ul class="who-nums">
       <li><b>21</b><span>рік</span></li>
       <li><b>192</b><span>см</span></li>
+      <li><b>76</b><span>кг</span></li>
     </ul>
   </div>
   <figure class="scroll">
     <div class="rod"></div>
     <div class="mount">
       <img src="img/scroll.webp" width="900" height="1350" loading="lazy" alt="Андріан з порожньою рамою для картини в осінньому лісі">
-      <figcaption>Шукаю <em>близьку людину</em></figcaption>
     </div>
     <div class="rod rod-bottom"></div>
   </figure>
+  <!-- a tap continues the caption: .more goes on after it; the same name keeps one open at a time -->
   <ul class="who-vals">
-    <li><b>щирі розмови</b><span>найдовші й&nbsp;найзатишніші в&nbsp;нас із друзями часто починаються з&nbsp;того, в&nbsp;чому ми не&nbsp;згодні</span></li>
-    <li><b>майже не п'ю й&nbsp;не&nbsp;курю</b></li>
-    <li><b>взаємність</b><span>коли час одне для одного знаходять обоє</span></li>
+    <li><details name="who"><summary><b>щирі розмови</b><span>на турбуючі теми<span class="more">, бо ціную, коли люди відкриваються й&nbsp;чесно говорять про те, що в&nbsp;них на думці</span></span></summary></details></li>
+    <li><details name="who"><summary><b>без шкідливих звичок</b><span>хоча й не засуджую<span class="more">, сам можу випити пиво раз на місяць-два або покурити кальян чи електронку, але це радше виняток, ніж правило</span></span></summary></details></li>
+    <li><details name="who"><summary><b>взаємний пріоритет</b><span>я для неї, вона для мене<span class="more">, якщо, звісно, ми вирішимо бути парою&nbsp;:)</span></span></summary></details></li>
   </ul>
+  <p class="who-seek">Шукаю <em>близьку людину</em>, з&nbsp;якою зможу порозумітись і&nbsp;поєднати своє життя.</p>
 </section>
 
 <section class="joys" aria-labelledby="joys-h">
