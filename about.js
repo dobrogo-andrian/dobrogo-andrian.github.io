@@ -33,3 +33,13 @@
     if (ev.target === dlg || (ev.target.closest && ev.target.closest('.wc-close'))) dlg.close();
   });
 })();
+
+// «Що робить мене щасливим»: on a phone one joy is open at a time (details with the same name),
+// on a PC each opens and closes on its own.
+(() => {
+  const joys = document.querySelectorAll('details.joy');
+  const pc = window.matchMedia('(min-width: 721px)');
+  const sync = () => joys.forEach((d) => { if (pc.matches) d.removeAttribute('name'); else d.setAttribute('name', 'joy'); });
+  sync();
+  pc.addEventListener('change', sync);
+})();
