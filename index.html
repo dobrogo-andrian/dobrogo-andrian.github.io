@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/lora-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lora-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shell.css">
-<link rel="stylesheet" href="about.css?v=2026-12-14s">
+<link rel="stylesheet" href="about.css?v=2026-12-23">
 </head>
 <body>
 
@@ -202,8 +202,26 @@
       </div></div>
       <div class="rod rod-bottom"></div>
     </article>
+    <article class="love love-wide">
+      <div class="rod"></div>
+      <div class="mount"><div class="sheet">
+        <h3>Ігри</h3>
+        <ul class="favs">
+          <li><button type="button" class="work" data-work="dota"><img src="img/works/dota-s.webp?v=2026-12-23" width="96" height="144" loading="lazy" alt=""><span><b>Dota 2</b><small>Valve · 2013</small></span></button></li>
+          <li><button type="button" class="work" data-work="kcd"><img src="img/works/kcd-s.webp?v=2026-12-23" width="96" height="144" loading="lazy" alt=""><span><b>Kingdom Come: Deliverance</b><small>Warhorse Studios · 2018</small></span></button></li>
+          <li><button type="button" class="work" data-work="factorio"><img src="img/works/factorio-s.webp?v=2026-12-23" width="96" height="144" loading="lazy" alt=""><span><b>Factorio</b><small>Wube Software · 2020</small></span></button></li>
+          <li><button type="button" class="work" data-work="franbow"><img src="img/works/franbow-s.webp?v=2026-12-23" width="96" height="144" loading="lazy" alt=""><span><b>Fran Bow</b><small>Killmonday Games · 2015</small></span></button></li>
+        </ul>
+        <details class="more"><summary><span class="more-open">ще 4</span><span class="more-close">згорнути</span></summary>
+          <ul class="tags">
+            <li><button type="button" class="work" data-work="cs">Counter-Strike</button></li><li><button type="button" class="work" data-work="lastspell">The Last Spell</button></li><li><button type="button" class="work" data-work="gamedev">Game Dev Tycoon</button></li><li><button type="button" class="work" data-work="limbus">Limbus Company</button></li>
+          </ul>
+        </details>
+      </div></div>
+      <div class="rod rod-bottom"></div>
+    </article>
   </div>
-  <p class="also">А ще хайку, японська міфологія й поети, ігри й гейміфікація.</p>
+  <p class="also">А ще хайку, японська міфологія, поети й гейміфікація.</p>
 </section>
 
 <section aria-labelledby="path-h">
@@ -343,7 +361,23 @@
   "martial": {"t": "Martial World", "m": "Wu Ji Tian Xia · вебновела · Cocooned Cow",
     "d": "Юний Лін Мін знаходить загадковий Магічний куб, за який колись бились легенди, і з ним починає шлях до найсильнішого майстра бойових мистецтв."},
   "thief": {"t": "Відродження відомого на всю Піднебесну злодія", "m": "Rebirth of the Thief Who Roamed the World · вебновела · Mad Snail",
-    "d": "Віртуальна гра Conviction стала частиною справжньої економіки. Злодій Ньє Янь гине — і прокидається собою молодшим, коли все ще попереду, знаючи, що буде далі."}
+    "d": "Віртуальна гра Conviction стала частиною справжньої економіки. Злодій Ньє Янь гине — і прокидається собою молодшим, коли все ще попереду, знаючи, що буде далі."},
+  "dota": {"t": "Dota 2", "m": "гра, 2013 · Valve",
+    "d": "Дві команди по п'ять гравців, понад сотню героїв і одна ціль — зруйнувати чужу фортецю. Кожен матч складається по-своєму, і вирішує його командна гра."},
+  "kcd": {"t": "Kingdom Come: Deliverance", "m": "гра, 2018 · Warhorse Studios",
+    "d": "Богемія, 1403 рік. Генрі, син коваля, втрачає дім і батьків та йде служити місцевому панові. Рольова гра без магії й драконів: навіть читати й битися мечем героєві доводиться вчитися."},
+  "factorio": {"t": "Factorio", "m": "гра, 2020 · Wube Software",
+    "d": "Інженер після аварії на чужій планеті починає з кирки й кількох шматків руди, а закінчує заводом на пів карти, який працює сам. Мета — запустити ракету."},
+  "franbow": {"t": "Fran Bow", "m": "гра, 2015 · Killmonday Games",
+    "d": "Після вбивства батьків маленька Френ опиняється в психіатричній лікарні. Вона тікає, щоб знайти свого кота Містера Міднайта, а таблетки показують їй інший, моторошний бік світу."},
+  "cs": {"t": "Counter-Strike", "m": "серія ігор, з 2000 · Valve",
+    "d": "П'ять на п'ять: одні закладають бомбу, інші намагаються їм завадити. Правила майже не змінились за двадцять із лишком років. На обкладинці — Counter-Strike 2."},
+  "lastspell": {"t": "The Last Spell", "m": "гра, 2023 · Ishtar Games",
+    "d": "Удень відбудовуєш місто, вночі кілька героїв тримають стіни проти сотень чудовиськ. Треба вистояти, поки маги дочитують останнє закляття. Покрокова тактика, де програвати — частина гри."},
+  "gamedev": {"t": "Game Dev Tycoon", "m": "гра, 2012 · Greenheart Games",
+    "d": "Вісімдесяті, гараж і перша власна гра. Далі — своя студія, команда, хіти й провали: гра про те, як роблять ігри."},
+  "limbus": {"t": "Limbus Company", "m": "гра, 2023 · Project Moon",
+    "d": "Дванадцять Грішників і їхній керівник Данте, у якого замість голови годинник, їздять автобусом по Золоті Гілки. Героїв узято зі світової літератури: є Дон Кіхот, Фауст та Ізмаїл."}
 }
 </script>
 <script src="about.js?v=2026-12-15" defer></script>
