@@ -253,12 +253,13 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .rc-go:hover::after { border-color: var(--cinnabar); }
 .rc-go[hidden] { display: none; }
 @media (max-width: 720px) {
-  .roll-card { --h: min(440px, 100dvh - 210px); width: calc(100% - 20px); }
+  .roll-card { --h: min(97vw, 100dvh - 210px); width: calc(100% - 20px); }
   .rc-head { height: auto; min-height: 58px; padding-left: 18px; }
   .rc-head b { display: block; margin: 0; font-size: 23px; }
   .rc-meta { font-size: 14px; }
   .rc-strip { scroll-snap-type: x mandatory; gap: 10px; }
-  .rc-strip img { width: min(var(--h) * var(--r), 73vw); }
+  /* one size for all on a phone: 3:4, cropped around the focus point of each photo ("f" in #rolls) */
+  .rc-strip img { width: calc(var(--h) * .75); aspect-ratio: 3 / 4; object-fit: cover; object-position: var(--f, 50% 50%); }
   .shot-more { top: 10px; right: 10px; font-size: 13px; }
 }
 @media (hover: none) { .rc-go { display: none; } }

@@ -80,6 +80,7 @@
       const li = document.createElement('li');
       const im = document.createElement('img');
       im.style.setProperty('--r', (p.w / p.h).toFixed(4));
+      if (p.f) im.style.setProperty('--f', p.f);
       im.loading = Math.abs(i - r.at) < 3 ? 'eager' : 'lazy';
       im.alt = p.c || r.t + ', фото ' + (i + 1);
       im.src = p.s;
