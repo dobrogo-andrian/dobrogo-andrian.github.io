@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/lora-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lora-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shell.css">
-<link rel="stylesheet" href="about.css?v=2026-12-23h">
+<link rel="stylesheet" href="about.css?v=2026-12-23i">
 </head>
 <body>
 
@@ -89,11 +89,14 @@
 
 <section class="who" aria-labelledby="who-h">
   <h2 id="who-h">Хто я</h2>
-  <div class="who-text">
-  <p>Мені 21, зріст 192&nbsp;см, вага 76&nbsp;кг. Шкідливих звичок у мене немає, хоча й не засуджую.</p>
-  <p>Чотири роки я жив у Львові, поки вчився в Політехніці. Це місто моєї молодості, і я його люблю: кількість нових знайомств, ритм життя та якість інфраструктури — те, до чого я хочу рано чи пізно повернутись.</p>
-  <p>Шукаю близьку людину, з якою зможу порозумітись і поєднати своє життя.</p>
-  <p>Найбільше ціную щирі розмови на турбуючі теми, а безцільних посиденьок не люблю. Мені важливо бути поруч і бути корисним людям, які мені дорогі. А в стосунках — бути для неї пріоритетом, так само як вона буде для мене.</p>
+  <!-- the portrait with notes around it: the outside on the left, what matters to me on the right -->
+  <div class="who-body">
+    <ul class="who-nums">
+      <li><b>21</b><span>рік</span></li>
+      <li><b>192</b><span>см</span></li>
+      <li><b>76</b><span>кг</span></li>
+    </ul>
+    <p class="who-habits">без шкідливих звичок</p>
   </div>
   <figure class="scroll">
     <div class="rod"></div>
@@ -102,6 +105,12 @@
     </div>
     <div class="rod rod-bottom"></div>
   </figure>
+  <ul class="who-vals">
+    <li><b>щирі розмови</b><span>на турбуючі теми</span></li>
+    <li><b>бути поруч</b><span>і бути корисним</span></li>
+    <li><b>взаємний пріоритет</b><span>я для неї, вона для мене</span></li>
+  </ul>
+  <p class="who-seek">Шукаю <em>близьку людину</em>, з&nbsp;якою зможу порозумітись і&nbsp;поєднати своє життя.</p>
 </section>
 
 <section class="joys" aria-labelledby="joys-h">
@@ -261,7 +270,7 @@
     <!-- stops are stages of life; the place is only a detail under each -->
     <ol class="path-stops">
       <li><span class="dot"></span><strong>Школа</strong><span class="what">ліцей імені Франка</span><span class="where">Дрогобич · до 2022</span></li>
-      <li><span class="dot"></span><strong>Університет</strong><span class="what">системний аналіз у Політехніці</span><span class="where">Львів · 2022–2026</span></li>
+      <li><span class="dot"></span><strong>Університет</strong><span class="what">системний аналіз у Політехніці</span><span class="where">Львів · 2022–2026</span><span class="where wish">місто, куди хочу повернутись</span></li>
       <li><span class="dot"></span><strong>Перша робота</strong><span class="what">EPAM, ще з третього курсу</span><span class="where">Львів · з 2024</span></li>
       <li class="now"><span class="dot"></span><strong>AI-інженер</strong><span class="what">диплом і нова роль в EPAM</span><span class="where">Дрогобич · 2026 · я тут</span></li>
       <li class="later"><span class="dot"></span><strong>Далі — більше</strong><span class="where">залишайся поруч, щоб побачити&nbsp;:)</span></li>
