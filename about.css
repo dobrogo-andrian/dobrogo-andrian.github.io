@@ -172,7 +172,9 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .joys ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 44px; align-items: start; }
 .wrap > .joys { padding-bottom: 40px; }
 .wrap > .joys > h2 { margin-bottom: 32px; }
-.joy summary { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; align-items: start; list-style: none; cursor: pointer; border-radius: 4px; }
+/* the tap area is one size for all four: the widest of them («живе спілкування»), not the whole column */
+.joy summary { width: 364px; max-width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; align-items: start; list-style: none; cursor: pointer; border-radius: 4px; }
+@media (min-width: 721px) and (max-width: 848px) { .joy summary { min-height: 82px; } }  /* some captions take two lines here */
 .joy summary::-webkit-details-marker { display: none; }
 .joy summary:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 4px; }
 .joy summary svg { grid-row: 1 / span 2; width: 64px; height: 64px; overflow: visible; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; transition: color .2s; }
@@ -352,7 +354,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .joys ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .wrap > .joys { padding-bottom: 32px; }
   .wrap > .joys > h2 { margin-bottom: 24px; }
-  .joy summary { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
+  .joy summary { width: 338px; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
   .joy summary svg { width: 48px; height: 48px; }
   .joy summary b { padding-top: 1px; font-size: 21px; }
   .joy summary > span { font-size: 15.5px; }
