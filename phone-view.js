@@ -75,7 +75,8 @@
       const h = heads(d)[n];
       if (h) f.contentWindow.scrollTo({ top: h.getBoundingClientRect().top + f.contentWindow.scrollY - 16, behavior: 'instant' });
     });
-    f.src = location.pathname + location.search;  // the same address as the page, so both come from one cached copy
+    // Chrome keeps a separate cached copy of a page opened in a frame, up to 10 minutes old: always ask for a fresh one
+    f.src = location.pathname + '?t=' + Date.now();
     phone.replaceChildren(f);
     fit();
     dlg.showModal();
