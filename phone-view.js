@@ -75,7 +75,7 @@
       const h = heads(d)[n];
       if (h) f.contentWindow.scrollTo({ top: h.getBoundingClientRect().top + f.contentWindow.scrollY - 16, behavior: 'instant' });
     });
-    f.src = location.pathname;
+    f.src = location.pathname + location.search;  // the same address as the page, so both come from one cached copy
     phone.replaceChildren(f);
     fit();
     dlg.showModal();
