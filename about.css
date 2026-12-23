@@ -187,10 +187,14 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .joy[open] summary svg { color: var(--cinnabar); transform: rotate(calc(var(--r, 0deg) + 30deg)); }
 .joy summary > span { font-size: 16px; line-height: 1.5; }
 .joy-more { margin: 12px 0 4px 68px; }
-.joy-photo { max-width: 340px; }
-.shot.joy-photo img { aspect-ratio: 3 / 4; }  /* the whole frame, with the café reflected in the glass; beats the phone rule */
-.tracks { list-style: none; margin: 0; padding: 0; counter-reset: t; display: flex; flex-direction: column; }
-.tracks li { counter-increment: t; border-top: 1px solid var(--line); }
+/* the coffee photo and the track list open to one size: --joy-h is the height of five tracks */
+.joys { --joy-h: 345px; }
+.joy-photo { height: var(--joy-h); }
+.shot.joy-photo img { height: 100%; aspect-ratio: auto; object-position: 50% 75%; }  /* cups, table and the window; beats the phone rule */
+.tracks { list-style: none; margin: 0; padding: 0; min-height: var(--joy-h); counter-reset: t; display: flex; flex-direction: column; }
+.tracks li { flex: 1; counter-increment: t; border-top: 1px solid var(--line); }
+/* side by side: «кава» has two lines of text, so the list starts level with the photo */
+@media (min-width: 721px) { .joy:has(.tracks) summary { min-height: 78px; align-content: start; } }
 .tracks li:last-child { border-bottom: 1px solid var(--line); }
 .tracks a { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 8px; align-items: baseline; min-height: 44px; padding: 7px 0; text-decoration: none; color: var(--ink-2); }
 .tracks a::before { content: counter(t); grid-row: 1 / span 2; font: 600 20px/1 var(--serif-display); color: var(--cinnabar); }
