@@ -201,6 +201,72 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   color: var(--ink); font: italic 14px/1.55 var(--serif);
 }
 
+/* a photo with a series behind it: the tag says how many more, the whole photo is the button */
+.shot-more {
+  position: absolute; top: 14px; right: 14px; padding: 1px 9px; border: 0; border-radius: 3px; cursor: pointer;
+  background: rgba(251, 246, 236, .92); color: var(--cinnabar-2); font: 14px/1.55 var(--serif);
+}
+.shot-more::after { content: ""; position: absolute; inset: -14px -14px auto auto; width: 100vw; height: 200vw; }
+.shot:has(.shot-more), .mount:has(.shot-more) { overflow: hidden; }
+.mount { position: relative; }
+.mount .shot-more { top: 34px; right: 26px; }
+.shot-more:hover { background: var(--cinnabar); color: #fff; }
+.shot-more:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
+
+/* the hand scroll: photos side by side between two upright rods, read by swiping sideways */
+.roll-card {
+  --h: min(560px, 100dvh - 190px);
+  width: min(1180px, calc(100% - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; overflow: visible; color: #efe6d4;
+  background:
+    linear-gradient(var(--brocade), var(--brocade)) top 58px left 0 / 100% 2px no-repeat,
+    linear-gradient(var(--brocade), var(--brocade)) bottom 12px left 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 7px),
+    var(--silk);
+}
+.roll-card::backdrop { background: rgba(29, 26, 22, .72); }
+.roll-card::before, .roll-card::after { /* rods */
+  content: ""; position: absolute; top: -10px; bottom: -10px; width: 14px; border-radius: 7px; z-index: 2;
+  background: linear-gradient(90deg, #6a4a33, var(--wood) 55%, #2c1c12); box-shadow: 0 6px 12px rgba(0, 0, 0, .3);
+}
+.roll-card::before { left: -8px; }
+.roll-card::after { right: -8px; }
+.rc-head { display: flex; align-items: center; height: 58px; padding: 0 62px 0 24px; }
+.rc-head p { margin: 0; line-height: 1.2; }
+.rc-head b { margin-right: 12px; font: 600 25px/1.2 var(--serif-display); color: #fbf6ec; }
+.rc-meta { font-size: 15px; color: #cfc4ae; }
+.roll-card .wc-close { top: 7px; right: 12px; color: #fbf6ec; }
+.roll-card .wc-close:hover { color: var(--brocade); }
+.rc-body { position: relative; padding: 14px 6px 26px; }
+.rc-strip {
+  display: flex; align-items: center; gap: 14px; height: calc(var(--h) + 34px); margin: 0; padding: 0 18px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; outline-offset: -3px;
+}
+.rc-strip::-webkit-scrollbar { display: none; }
+.rc-strip li { flex: none; margin: 0; scroll-snap-align: center; }
+.rc-strip img { display: block; width: min(var(--h) * var(--r), 78vw); height: auto; aspect-ratio: var(--r); background: rgba(255, 255, 255, .06); }
+.rc-strip span { display: block; height: 28px; padding-top: 5px; font: italic 14px/1.5 var(--serif); color: #cfc4ae; }
+.rc-go { position: absolute; top: calc(14px + var(--h) / 2 - 22px); z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(251, 246, 236, .92); cursor: pointer; }
+.rc-go::after { content: ""; position: absolute; inset: 0; margin: auto; width: 10px; height: 10px; border: solid var(--ink); border-width: 2px 2px 0 0; transform: translateX(-2px) rotate(45deg); }
+.rc-prev { left: 18px; }
+.rc-prev::after { transform: translateX(2px) rotate(-135deg); }
+.rc-next { right: 18px; }
+.rc-go:hover::after { border-color: var(--cinnabar); }
+.rc-go[hidden] { display: none; }
+@media (max-width: 720px) {
+  .roll-card { --h: min(440px, 100dvh - 210px); width: calc(100% - 20px); }
+  .rc-head { height: auto; min-height: 58px; padding-left: 18px; }
+  .rc-head b { display: block; margin: 0; font-size: 23px; }
+  .rc-meta { font-size: 14px; }
+  .rc-strip { scroll-snap-type: x mandatory; gap: 10px; }
+  .rc-strip img { width: min(var(--h) * var(--r), 73vw); }
+  .shot-more { top: 10px; right: 10px; font-size: 13px; }
+}
+@media (hover: none) { .rc-go { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .roll-card[open] { animation: unroll .45s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes unroll { from { clip-path: inset(-20px 48%); } to { clip-path: inset(-20px -20px); } }
+}
+
 /* what makes me happy: one ink circle becomes each thing — a cup, a record, a screen with
    a cursor, two people — and each carries one cinnabar mark, like the seal and the sun at the top.
    Each one opens on tap (details); the open one turns cinnabar and its plus becomes a minus. */

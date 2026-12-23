@@ -46,3 +46,60 @@
   sync();
   pc.addEventListener('change', sync);
 })();
+
+// A photo with a series behind it: a tap unrolls a hand scroll with the whole series, starting from that photo.
+// The series live in index.html (<script type="application/json" id="rolls">); nothing is loaded before the tap.
+(() => {
+  const dlg = document.getElementById('roll-card');
+  const src = document.getElementById('rolls');
+  if (!dlg || !src || typeof dlg.showModal !== 'function') return;
+  let rolls;
+  try { rolls = JSON.parse(src.textContent); } catch (e) { return; }
+  const strip = dlg.querySelector('.rc-strip');
+  const prev = dlg.querySelector('.rc-prev');
+  const next = dlg.querySelector('.rc-next');
+  const mid = (li) => li.offsetLeft + li.offsetWidth / 2 - strip.clientWidth / 2;
+  const ends = () => {
+    prev.hidden = strip.scrollLeft < 8;
+    next.hidden = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8;
+  };
+  const go = (d) => {  // to the nearest photo whose middle lies further in that direction
+    const x = strip.scrollLeft;
+    const list = [...strip.children].map(mid);
+    const to = d > 0 ? list.find((m) => m > x + 8) : list.reverse().find((m) => m < x - 8);
+    strip.scrollTo({ left: to === undefined ? (d > 0 ? strip.scrollWidth : 0) : to, behavior: 'smooth' });
+  };
+
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-roll]');
+    const r = b && rolls[b.getAttribute('data-roll')];
+    if (!r) return;
+    dlg.querySelector('#rc-title').textContent = r.t;
+    dlg.querySelector('.rc-meta').textContent = r.m;
+    strip.replaceChildren(...r.p.map((p, i) => {
+      const li = document.createElement('li');
+      const im = document.createElement('img');
+      im.style.setProperty('--r', (p.w / p.h).toFixed(4));
+      im.loading = Math.abs(i - r.at) < 3 ? 'eager' : 'lazy';
+      im.alt = p.c || r.t + ', фото ' + (i + 1);
+      im.src = p.s;
+      const cap = document.createElement('span');
+      cap.textContent = p.c;
+      li.append(im, cap);
+      return li;
+    }));
+    dlg.showModal();
+    strip.scrollLeft = mid(strip.children[r.at]);
+    ends();
+  });
+
+  strip.addEventListener('scroll', ends, { passive: true });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  dlg.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { ev.preventDefault(); go(ev.key === 'ArrowRight' ? 1 : -1); }
+  });
+  dlg.addEventListener('click', (ev) => {
+    if (ev.target === dlg || (ev.target.closest && ev.target.closest('.wc-close'))) dlg.close();
+  });
+})();
