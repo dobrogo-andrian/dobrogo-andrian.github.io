@@ -166,14 +166,24 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   color: var(--ink); font: italic 14px/1.55 var(--serif);
 }
 
-/* what makes me happy: an ensō before each thing, all the same — nothing here is ranked.
+/* what makes me happy: one ink circle becomes each thing — a cup, a record, a screen with
+   a cursor, two people — and each carries one cinnabar mark, like the seal and the sun at the top.
    Each one opens on tap (details); the open one turns cinnabar and its plus becomes a minus. */
-.joys ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 44px; align-items: start; }
-.joy summary { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; align-items: start; list-style: none; cursor: pointer; border-radius: 4px; }
+.joys ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 44px; align-items: start; }
+.wrap > .joys { padding-bottom: 40px; }
+.wrap > .joys > h2 { margin-bottom: 32px; }
+.joy summary { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; align-items: start; list-style: none; cursor: pointer; border-radius: 4px; }
 .joy summary::-webkit-details-marker { display: none; }
 .joy summary:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 4px; }
-.joy summary svg { grid-row: 1 / span 2; width: 52px; height: 52px; color: var(--ink); transform: rotate(var(--r, 0deg)); transition: color .2s, transform .3s; }
-.joy summary b { display: inline-flex; align-items: center; gap: 10px; padding-top: 3px; font: 600 23px/1.2 var(--serif-display); color: var(--ink); }
+.joy summary svg { grid-row: 1 / span 2; width: 64px; height: 64px; overflow: visible; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; transition: color .2s; }
+.joy .ring { transform-origin: 100px 100px; transform: rotate(var(--r, 0deg)); transition: transform .3s; }
+.joy .thin { stroke-width: 5; }
+.joy .thick { stroke-width: 11; }
+.joy .red { fill: var(--cinnabar); stroke: none; }
+.joy .cup { fill: var(--cinnabar); }
+.joy .red-line { stroke: var(--cinnabar); }
+.joy .hole { fill: var(--paper); stroke: none; }
+.joy summary b { display: inline-flex; align-items: center; gap: 10px; padding-top: 6px; font: 600 23px/1.2 var(--serif-display); color: var(--ink); }
 /* plus in a small ring after the word: says "there is more here" */
 .joy summary b::after {
   content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%;
@@ -184,17 +194,16 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 }
 .joy summary:hover b::after { border-color: var(--cinnabar); }
 .joy[open] summary b::after { border-color: var(--cinnabar); background: linear-gradient(var(--cinnabar-2), var(--cinnabar-2)) center / 9px 1.5px no-repeat; }
-.joy[open] summary svg { color: var(--cinnabar); transform: rotate(calc(var(--r, 0deg) + 30deg)); }
+.joy[open] summary svg { color: var(--cinnabar); }
+.joy[open] .ring { transform: rotate(calc(var(--r, 0deg) + 30deg)); }
 .joy summary > span { font-size: 16px; line-height: 1.5; }
-.joy-more { margin: 12px 0 4px 68px; }
+.joy-more { margin: 12px 0 4px 80px; }
 /* the coffee photo and the track list open to one size: --joy-h is the height of five tracks */
 .joys { --joy-h: 345px; }
 .joy-photo { height: var(--joy-h); }
 .shot.joy-photo img { height: 100%; aspect-ratio: auto; object-position: 50% 75%; }  /* cups, table and the window; beats the phone rule */
 .tracks { list-style: none; margin: 0; padding: 0; min-height: var(--joy-h); counter-reset: t; display: flex; flex-direction: column; }
 .tracks li { flex: 1; counter-increment: t; border-top: 1px solid var(--line); }
-/* side by side: «кава» has two lines of text, so the list starts level with the photo */
-@media (min-width: 721px) { .joy:has(.tracks) summary { min-height: 78px; align-content: start; } }
 .tracks li:last-child { border-bottom: 1px solid var(--line); }
 .tracks a { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 8px; align-items: baseline; min-height: 44px; padding: 7px 0; text-decoration: none; color: var(--ink-2); }
 .tracks a::before { content: counter(t); grid-row: 1 / span 2; font: 600 20px/1 var(--serif-display); color: var(--cinnabar); }
@@ -326,11 +335,13 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .shot figcaption { left: 10px; bottom: 10px; max-width: calc(100% - 20px); font-size: 13px; }
   .shot .cap-long { display: none; }  /* half-width cell: «Кам'янець-Подільський» would wrap over the photo */
   .joys ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .joy summary { grid-template-columns: 42px minmax(0, 1fr); column-gap: 14px; }
-  .joy summary svg { width: 42px; height: 42px; }
+  .wrap > .joys { padding-bottom: 32px; }
+  .wrap > .joys > h2 { margin-bottom: 24px; }
+  .joy summary { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
+  .joy summary svg { width: 48px; height: 48px; }
   .joy summary b { padding-top: 1px; font-size: 21px; }
   .joy summary > span { font-size: 15.5px; }
-  .joy-more { margin-left: 56px; }
+  .joy-more { margin-left: 62px; }
   .joy-link { font-size: 16px; }
   .wc-sheet { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 16px 22px; border-width: 0 8px; }
   .wc-cover { width: 140px; margin: 0 auto; }
@@ -345,5 +356,5 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 }
 @media (prefers-reduced-motion: reduce) {
   .path-stops .now .dot::after { animation: none; opacity: .4; transform: scale(1.6); }
-  .btn, .joy summary svg, .joy summary b::after, .favs .work, .tags .work { transition: none; }
+  .btn, .joy summary svg, .joy .ring, .joy summary b::after, .favs .work, .tags .work { transition: none; }
 }
