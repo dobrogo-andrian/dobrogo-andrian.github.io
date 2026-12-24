@@ -490,10 +490,10 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops .later::before { content: none; }
   .path-stops .later { padding-bottom: 0; }
   .path-stops strong { font-size: 21px; }
-  /* one column: first what is centred (the portrait and the sentence under it, whose «що нижче» must not point
-     at the photo), then what is on the left (the notes and the next section), so the axis changes only once */
-  .who { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nums" "scroll" "seek" "vals"; }
-  .who > .scroll { width: 230px; margin: 20px auto 0; }
+  /* one column: first the facts, all of full width (the numbers, then the notes as ruled rows), then the portrait
+     and the sentence, both centred; its «що нижче» has to point at the next section, not at the photo */
+  .who { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nums" "vals" "scroll" "seek"; }
+  .who > .scroll { width: 230px; margin: 26px auto 0; }
   .who li::before { content: none; }
   .who-nums { display: flex; justify-content: space-between; gap: 12px; text-align: left; }
   .who-nums li { padding: 0; }
@@ -501,11 +501,12 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .who-nums b { font-size: 44px; }
   .who-nums span { margin-left: 5px; font-size: 16px; }
   .who-seek { max-width: none; margin: 26px 0 0; font-size: clamp(25px, 7.7vw, 30px); line-height: 1.18; }
-  .who-vals { grid-template-rows: none; gap: 12px; margin-top: 26px; }
-  .who-vals li { padding-left: 20px; }
-  .who-vals li::after { left: 0; top: 14px; }
-  .who-vals b { font-size: 22px; }
-  .who-vals span { margin-top: 1px; font-size: 15.5px; }
+  .who-vals { grid-template-rows: none; margin-top: 16px; border-top: 1px solid var(--line); }
+  .who-vals li { padding: 0; border-bottom: 1px solid var(--line); }
+  .who-vals li::after { content: none; }
+  .who-vals summary { padding: 11px 0 12px; }
+  .who-vals b { justify-content: space-between; font-size: 22px; }  /* the plus goes to the right edge, like «розгорнути» on the scrolls */
+  .who-vals span { margin-top: 1px; padding-right: 34px; font-size: 15.5px; }
   .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .shot { padding: 4px; }
   .shot img { aspect-ratio: 2 / 3; }
