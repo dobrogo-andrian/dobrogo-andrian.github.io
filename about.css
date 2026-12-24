@@ -490,9 +490,9 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .path-stops .later::before { content: none; }
   .path-stops .later { padding-bottom: 0; }
   .path-stops strong { font-size: 21px; }
-  /* one column: the numbers, the portrait, its notes, and the sentence last, as on desktop:
-     its «що нижче» has to point at the next section, not at the portrait */
-  .who { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nums" "scroll" "vals" "seek"; }
+  /* one column: first what is centred (the portrait and the sentence under it, whose «що нижче» must not point
+     at the photo), then what is on the left (the notes and the next section), so the axis changes only once */
+  .who { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "nums" "scroll" "seek" "vals"; }
   .who > .scroll { width: 230px; margin: 20px auto 0; }
   .who li::before { content: none; }
   .who-nums { display: flex; justify-content: space-between; gap: 12px; text-align: left; }
@@ -500,8 +500,8 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .who-nums li::after { content: none; }
   .who-nums b { font-size: 44px; }
   .who-nums span { margin-left: 5px; font-size: 16px; }
-  .who-seek { max-width: none; margin: 30px 0 0; font-size: clamp(25px, 7.7vw, 30px); line-height: 1.18; }
-  .who-vals { grid-template-rows: none; gap: 12px; margin-top: 28px; }
+  .who-seek { max-width: none; margin: 26px 0 0; font-size: clamp(25px, 7.7vw, 30px); line-height: 1.18; }
+  .who-vals { grid-template-rows: none; gap: 12px; margin-top: 26px; }
   .who-vals li { padding-left: 20px; }
   .who-vals li::after { left: 0; top: 14px; }
   .who-vals b { font-size: 22px; }
