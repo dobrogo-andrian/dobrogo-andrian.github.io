@@ -463,6 +463,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 /* ---------- phone ---------- */
 @media (max-width: 720px) {
   body { font-size: 17px; }
+  .foot { display: none; }  /* the name is already in the header */
   .hero { padding: 28px 16px 28px; }
   .hero-ink { height: 160px; }
   .hero-sun { top: 18px; right: 26px; width: 40px; height: 40px; }

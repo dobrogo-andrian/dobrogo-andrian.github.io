@@ -148,6 +148,10 @@ h1 { grid-area: name; font-size: 34px; line-height: 1.08; letter-spacing: -.025e
 .next { margin: 28px 0 0; font-size: 17px; font-weight: 600; }
 .next a { display: inline-flex; align-items: center; min-height: 44px; }
 .foot { padding-top: 20px; padding-bottom: 36px; color: var(--muted); font-size: 14px; }
+@media (max-width: 719.98px) {
+  .foot { display: none; }  /* the name is already in the header */
+  .end { padding-bottom: 28px; }
+}
 
 /* ---------- from 720px: horizontal timeline, wider sides ---------- */
 @media (min-width: 720px) {
