@@ -257,7 +257,12 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .rc-head { height: auto; min-height: 58px; padding-left: 18px; }
   .rc-head b { display: block; margin: 0; font-size: 23px; }
   .rc-meta { font-size: 14px; }
-  .rc-strip { scroll-snap-type: x mandatory; gap: 10px; }
+  /* even gaps around the photos: the first one starts under the title, a caption lies on its photo (as in the gallery),
+     so there is no empty caption line below */
+  .rc-strip { height: var(--h); padding: 0 12px; scroll-snap-type: x mandatory; gap: 10px; }
+  .rc-strip li { position: relative; }
+  .rc-strip span { position: absolute; left: 8px; bottom: 8px; height: auto; max-width: calc(100% - 16px); padding: 1px 9px; border-radius: 3px; background: rgba(251, 246, 236, .92); color: var(--ink); font-size: 13px; }
+  .rc-strip span:empty { display: none; }
   /* one height for all, own width up to the screen; only wider photos are cropped, around their focus point ("f" in #rolls) */
   .rc-strip img { width: min(var(--h) * var(--r), 100vw - 44px); height: var(--h); aspect-ratio: auto; object-fit: cover; object-position: var(--f, 50% 50%); }
   .shot-more { top: 10px; right: 10px; font-size: 13px; }
@@ -521,7 +526,12 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .joy summary svg { width: 48px; height: 48px; }
   .joy summary b { padding-top: 1px; font-size: 21px; }
   .joy summary > span { font-size: 15.5px; }
-  .joy-more { margin-left: 62px; }
+  /* the photo and the tracks take the whole width: no empty strip under the icon. The track numbers stand under the icon,
+     the titles in line with the words above; a one-line link stays in the text column */
+  .joy-more { margin-left: 0; }
+  .joy-more > .joy-link { margin-left: 62px; }
+  .tracks a { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
+  .tracks a::before { text-align: center; }
   .joy-link { font-size: 16px; }
   .wc-sheet { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 16px 22px; border-width: 0 8px; }
   .wc-cover { width: 140px; margin: 0 auto; }
