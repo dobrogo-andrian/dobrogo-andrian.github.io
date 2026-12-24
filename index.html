@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/lora-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lora-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shell.css">
-<link rel="stylesheet" href="about.css?v=2026-12-24b">
+<link rel="stylesheet" href="about.css?v=2026-12-24c">
 </head>
 <body>
 
@@ -159,7 +159,7 @@
     <article class="love">
       <div class="rod"></div>
       <div class="mount"><div class="sheet">
-        <h3>Аніме</h3>
+        <details class="roll fold" open><summary><h3>Аніме</h3><span class="roll-open">розгорнути</span><span class="roll-close">згорнути</span></summary>
         <ul class="favs">
           <li><button type="button" class="work" data-work="kimi"><img src="img/works/kimi-s.webp?v=2026-12-15" width="96" height="144" loading="lazy" alt=""><span><b>Твоє ім'я</b><small>Макото Сінкай · 2016</small></span></button></li>
           <li><button type="button" class="work" data-work="kotonoha"><img src="img/works/kotonoha-s.webp?v=2026-12-15" width="96" height="144" loading="lazy" alt=""><span><b>Сад слів</b><small>Макото Сінкай · 2013</small></span></button></li>
@@ -172,13 +172,14 @@
           </ul>
         </details>
         <p class="note">Більше люблю класику, ніж&nbsp;онгоїнги.</p>
+        </details>
       </div></div>
       <div class="rod rod-bottom"></div>
     </article>
     <article class="love">
       <div class="rod"></div>
       <div class="mount"><div class="sheet">
-        <h3>Манга</h3>
+        <details class="roll fold" open><summary><h3>Манга</h3><span class="roll-open">розгорнути</span><span class="roll-close">згорнути</span></summary>
         <ul class="favs">
           <li><button type="button" class="work" data-work="flowers"><img src="img/works/flowers-s.webp?v=2026-12-15" width="96" height="144" loading="lazy" alt=""><span><b>The Flowers of Evil</b><small>Сюдзо Осімі · 2009</small></span></button></li>
           <li><button type="button" class="work" data-work="punpun"><img src="img/works/punpun-s.webp?v=2026-12-15" width="96" height="144" loading="lazy" alt=""><span><b>Goodnight Punpun</b><small>Ініо Асано · 2007</small></span></button></li>
@@ -192,13 +193,14 @@
           </ul>
           <p class="note">Колись ще Tower of God і Ranker Who Lives a Second Time.</p>
         </details>
+        </details>
       </div></div>
       <div class="rod rod-bottom"></div>
     </article>
     <article class="love">
       <div class="rod"></div>
       <div class="mount"><div class="sheet">
-        <h3>Книги</h3>
+        <details class="roll fold" open><summary><h3>Книги</h3><span class="roll-open">розгорнути</span><span class="roll-close">згорнути</span></summary>
         <ul class="favs">
           <li><button type="button" class="work" data-work="bible"><img src="img/works/bible-s.webp?v=2026-12-15" width="96" height="144" loading="lazy" alt=""><span><b>Біблія</b></span></button></li>
           <li><button type="button" class="work" data-work="rings"><img src="img/works/rings-s.webp?v=2026-12-15" width="96" height="144" loading="lazy" alt=""><span><b>Книга п'яти кілець</b><small>Міямото Мусасі · 1645</small></span></button></li>
@@ -211,6 +213,7 @@
           </ul>
         </details>
         <p class="note">Ранобе — за те, як у них реальність поєднується з грою.</p>
+        </details>
       </div></div>
       <div class="rod rod-bottom"></div>
     </article>
@@ -235,6 +238,8 @@
       <div class="rod rod-bottom"></div>
     </article>
   </div>
+  <!-- anime, manga and books start rolled up on phones; here, so that they never flash open -->
+  <script>if (matchMedia('(max-width: 720px)').matches) document.querySelectorAll('.fold').forEach((d) => { d.open = false; });</script>
   <p class="also">А ще поезія, програмування і спорт.</p>
 </section>
 
@@ -419,7 +424,7 @@
   "table": {"t": "За столиком", "m": "кава і все, що поруч з нею", "at": 0, "p": [{"s": "img/joy-coffee.webp", "w": 900, "h": 1200, "c": ""}, {"s": "img/rolls/table-2.webp", "w": 1200, "h": 1200, "c": ""}, {"s": "img/rolls/table-3b.webp", "w": 824, "h": 790, "c": "чай теж рахується", "f": "60% 50%"}, {"s": "img/rolls/table-4.webp", "w": 885, "h": 920, "c": ""}, {"s": "img/rolls/table-5.webp", "w": 1280, "h": 960, "c": "", "f": "25% 50%"}]}
 }
 </script>
-<script src="about.js?v=2026-12-23e" defer></script>
+<script src="about.js?v=2026-12-24c" defer></script>
 
 <script src="phone-view.js?v=2026-12-23c" defer></script>
 </body>

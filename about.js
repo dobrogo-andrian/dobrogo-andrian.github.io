@@ -47,6 +47,19 @@
   pc.addEventListener('change', sync);
 })();
 
+// Anime, manga and books: rolled up on phones (index.html folds them before they are painted), always open on a PC,
+// where their titles are not buttons.
+(() => {
+  const folds = document.querySelectorAll('details.fold');
+  const pc = window.matchMedia('(min-width: 721px)');
+  const sync = () => folds.forEach((d) => {
+    if (pc.matches) d.open = true;
+    d.firstElementChild.tabIndex = pc.matches ? -1 : 0;
+  });
+  sync();
+  pc.addEventListener('change', sync);
+})();
+
 // A photo with a series behind it: a tap unrolls a hand scroll with the whole series, starting from that photo.
 // The series live in index.html (<script type="application/json" id="rolls">); nothing is loaded before the tap.
 (() => {

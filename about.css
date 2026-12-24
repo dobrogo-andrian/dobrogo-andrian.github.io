@@ -395,7 +395,7 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
   .loves-grid > :is(:nth-child(1), :nth-child(3)) .favs { row-gap: 10px; }
   .more { margin-top: 0; }
   .more summary { min-height: 34px; }
-  .sheet > .note { margin-top: 8px; }
+  .fold > .note { margin-top: 8px; }
   .more[open] + .note { margin-top: 12px; }
 }
 /* a scroll kept rolled up (games): only its title between the two rods, a tap unrolls it */
@@ -411,6 +411,13 @@ h1 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1.05; }
 .love:has(.roll:not([open])) .mount { padding-bottom: 12px; }
 .love:has(.roll:not([open])) .sheet { padding-top: 6px; padding-bottom: 6px; }
 .love:has(.roll[open]) .sheet { padding-top: 6px; }
+/* anime, manga and books roll up on phones only; wider they are always open and the title is just a title */
+@media (min-width: 721px) {
+  .fold > summary { display: block; min-height: 0; cursor: auto; pointer-events: none; }
+  .fold > summary h3 { margin-bottom: 10px; }
+  .fold .roll-open, .fold[open] .roll-close { display: none; }
+  .love:has(.fold[open]) .sheet { padding-top: 16px; }
+}
 .also { margin: 22px 0 0; text-align: center; font-style: italic; }
 
 /* the card of one title: a small hanging scroll over the page */
